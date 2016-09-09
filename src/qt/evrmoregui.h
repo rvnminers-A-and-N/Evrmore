@@ -39,6 +39,7 @@ class ModalOverlay;
 
 QT_BEGIN_NAMESPACE
 class QAction;
+class QComboBox;
 class QProgressBar;
 class QProgressDialog;
 class QNetworkAccessManager;
@@ -70,7 +71,6 @@ public:
         functionality.
     */
     bool addWallet(const QString& name, WalletModel *walletModel);
-    bool setCurrentWallet(const QString& name);
     void removeAllWallets();
 #endif // ENABLE_WALLET
     bool enableWallet;
@@ -124,6 +124,10 @@ private:
     QAction *changePassphraseAction = nullptr;
     QAction *aboutQtAction = nullptr;
     QAction *openRPCConsoleAction = nullptr;
+
+    QLabel *m_wallet_selector_label = nullptr;
+    QComboBox *m_wallet_selector = nullptr;
+
     QAction *openWalletRepairAction = nullptr;
     QAction *openAction = nullptr;
     QAction *showHelpMessageAction = nullptr;
@@ -242,6 +246,9 @@ public Q_SLOTS:
     void updateIconsOnlyToolbar(bool);
 
 #ifdef ENABLE_WALLET
+    bool setCurrentWallet(const QString& name);
+
+private:
     /** Set the encryption status as shown in the UI.
        @param[in] status            current encryption status
        @see WalletModel::EncryptionStatus
