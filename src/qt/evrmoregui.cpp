@@ -28,6 +28,7 @@
 #ifdef ENABLE_WALLET
 #include "walletframe.h"
 #include "walletmodel.h"
+#include "walletview.h"
 #include "mnemonicdialog.h"
 #endif // ENABLE_WALLET
 
@@ -1685,6 +1686,20 @@ void EvrmoreGUI::setEncryptionStatus(int status)
         encryptWalletAction->setEnabled(false); // TODO: decrypt currently not supported
         break;
     }
+}
+
+void EvrmoreGUI::updateWalletStatus()
+{
+    if (!walletFrame) {
+        return;
+    }
+    WalletView * const walletView = walletFrame->currentWalletView();
+    if (!walletView) {
+        return;
+    }
+    WalletModel * const walletModel = walletView->getWalletModel();
+    setEncryptionStatus(walletModel->getEncryptionStatus());
+    setHDStatus(walletModel->hd44Enabled() ? HD44_ENABLED : walletModel->hdEnabled() ? HD_ENABLED : HD_DISABLED);
 }
 #endif // ENABLE_WALLET
 
