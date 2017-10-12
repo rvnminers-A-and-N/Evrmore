@@ -1022,18 +1022,19 @@ void EvrmoreGUI::setClientModel(ClientModel *_clientModel)
 }
 
 #ifdef ENABLE_WALLET
-bool EvrmoreGUI::addWallet(const QString& name, WalletModel *walletModel)
+bool EvrmoreGUI::addWallet(WalletModel *walletModel)
 {
     if(!walletFrame)
         return false;
+    const QString name = walletModel->getWalletName();
     setWalletActionsEnabled(true);
     m_wallet_selector->addItem(name);
     if (m_wallet_selector->count() == 2) {
         m_wallet_selector_label->setVisible(true);
         m_wallet_selector->setVisible(true);
     }
-    rpcConsole->addWallet(name, walletModel);
-    return walletFrame->addWallet(name, walletModel);
+    rpcConsole->addWallet(walletModel);
+    return walletFrame->addWallet(walletModel);
 }
 
 bool EvrmoreGUI::setCurrentWallet(const QString& name)
