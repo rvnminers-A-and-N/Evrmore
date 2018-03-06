@@ -164,7 +164,7 @@ void WalletView::setEvrmoreGUI(EvrmoreGUI *gui)
         connect(this, SIGNAL(encryptionStatusChanged()), gui, SLOT(updateWalletStatus()));
 
         // Pass through transaction notifications
-        connect(this, SIGNAL(incomingTransaction(QString,CAmount,QString,QString,QString,QString,QString)), gui, SLOT(incomingTransaction(QString,CAmount,QString,QString,QString,QString,QString)));
+        connect(this, SIGNAL(incomingTransaction(QString,CAmount,QString,QString,QString,QString,QString,QString)), gui, SLOT(incomingTransaction(QString,CAmount,QString,QString,QString,QString,QString,QString)));
 
         // Connect HD enabled state signal 
         connect(this, SIGNAL(hdEnabledStatusChanged()), gui, SLOT(updateWalletStatus()));
@@ -272,7 +272,7 @@ void WalletView::processNewTransaction(const QModelIndex& parent, int start, int
         QString amountText = ttm->data(index, TransactionTableModel::NamedAmountRole).toString();
         if (!feeText.isEmpty() && ttm->data(index, TransactionTableModel::TxHashRole).toString() == feeHash)
             amountText += "\n" + tr("Fee: %1").arg(feeText);
-        Q_EMIT incomingTransaction(date, amount, amountText, type, address, label, assetName);
+        Q_EMIT incomingTransaction(date, amount, amountText, type, address, label, assetName, walletModel->getWalletName());
     }
     /** RVN END */
 
