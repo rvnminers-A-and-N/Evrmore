@@ -45,6 +45,10 @@ $(package)_config_opts_mips_linux=linux-generic32
 $(package)_config_opts_powerpc_linux=linux-generic32
 $(package)_config_opts_x86_64_darwin=darwin64-x86_64-cc
 
+# Apple Silicon native build. The toolchain comes from xcrun via
+# builders/darwin.mk, so no cctools paths are needed here.
+$(package)_config_opts_aarch64_darwin=darwin64-arm64-cc
+
 $(package)_config_opts_x86_64_mingw32=mingw64
 $(package)_config_opts_i686_mingw32=mingw32
 
@@ -58,8 +62,13 @@ endef
 define $(package)_preprocess_cmds
 endef
 
+# AR/RANLIB must be passed explicitly. Without them OpenSSL falls back to the
+# build machine's ar, and on macOS that is BSD ar, which silently refuses the
+# mingw COFF objects ("not a mach-o file") and emits a 96-byte empty archive.
 define $(package)_config_cmds
   CC="$($(package)_cc)" \
+  AR="$($(package)_ar)" \
+  RANLIB="$($(package)_ranlib)" \
   CXXFLAGS="$($(package)_ccflags)" \
   ./Configure $($(package)_config_opts)
 endef
