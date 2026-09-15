@@ -39,7 +39,11 @@
     <item row="2" column="1">
      <layout class="QHBoxLayout" name="horizontalLayoutAmount" stretch="0,1,0">
       <item>
-       <widget class="EvrmoreAmountField" name="payAmount"/>
+       <widget class="EvrmoreAmountField" name="payAmount">
+        <property name="toolTip">
+         <string>Enter the amount of Evrmore to send.</string>
+        </property>
+       </widget>
       </item>
       <item>
        <widget class="QCheckBox" name="checkboxSubtractFeeFromAmount">
