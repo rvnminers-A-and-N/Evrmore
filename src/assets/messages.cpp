@@ -199,9 +199,10 @@ bool ScanForMessageChannels(std::string& strError)
         return false;
     }
 
-//    CBlockIndex* blockIndex = chainActive[GetParams().GetAssetActivationHeight()];
-    CBlockIndex* blockIndex = 0;
-    
+    // Assets are active from genesis on Evrmore, so scan the whole chain. (This was "= 0", so the scan
+    // never ran: asset-parity D-10.)
+    CBlockIndex* blockIndex = chainActive.Genesis();
+
     while (blockIndex) {
         CBlock block;
         if (!ReadBlockFromDisk(block, blockIndex, GetParams().GetConsensus())) {
