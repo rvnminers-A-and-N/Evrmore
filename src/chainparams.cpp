@@ -223,6 +223,13 @@ public:
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nTimeout = 1783382399; // UTC: Mon July 06 2026 23:59:59
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideRuleChangeActivationThreshold = 1411; // Approx 70% of 2016
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideMinerConfirmationWindow = 2016;
+        // assets_v2: the asset deployment shared with Ravencoin (bit 14 on both chains, docs/release-plan-evr.md).
+        // Not scheduled (start 2100); the start time is set at release. 90% of 2016.
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].bit = 14;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nStartTime = 4102444800LL; // Jan 1 2100: never
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nTimeout = 4133980800LL;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nOverrideRuleChangeActivationThreshold = 1815;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nOverrideMinerConfirmationWindow = 2016;
 
         // The best chain should have at least this much work
         // consensus.nMinimumChainWork = uint256S("000000000000000000000000000000000000000000000020d4ac871fb7009b63"); // Block 1186833
@@ -392,6 +399,13 @@ public:
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nTimeout = 1783382399; // UTC: Mon July 06 2026 23:59:59
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideRuleChangeActivationThreshold = 1411; // Approx 70% of 2016
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideMinerConfirmationWindow = 2016;
+        // assets_v2: the asset deployment shared with Ravencoin (bit 14 on both chains, docs/release-plan-evr.md).
+        // Not scheduled (start 2100); the start time is set at release. 90% of 2016.
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].bit = 14;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nStartTime = 4102444800LL; // Jan 1 2100: never
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nTimeout = 4133980800LL;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nOverrideRuleChangeActivationThreshold = 1815;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nOverrideMinerConfirmationWindow = 2016;
 
         // The best chain should have at least this much work.
         //consensus.nMinimumChainWork = uint256S("0x000000000000000000000000000000000000000000000000000168050db560b4");
@@ -549,6 +563,12 @@ public:
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nTimeout = 999999999999ULL;
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideRuleChangeActivationThreshold = 400;
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideMinerConfirmationWindow = 500;
+        // assets_v2 (bit 14). Always started on regtest.
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].bit = 14;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nStartTime = 0;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nTimeout = 999999999999ULL;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nOverrideRuleChangeActivationThreshold = 108;
+        consensus.vDeployments[Consensus::DEPLOYMENT_ASSETS_V2].nOverrideMinerConfirmationWindow = 144;
 
         // The best chain should have at least this much work.
         consensus.nMinimumChainWork = uint256S("0x00");

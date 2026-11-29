@@ -22,6 +22,7 @@ enum DeploymentPos
     // DEPLOYMENT_CSV, // Deployment of BIP68, BIP112, and BIP113.
     // DEPLOYMENT_SEGWIT, // Deployment of BIP141, BIP143, and BIP147.
     DEPLOYMENT_TRANSFER_OVERFLOW,   // Deployment of asset transfer qty overflow check   
+    DEPLOYMENT_ASSETS_V2,           // assets_v2, shared with Ravencoin (bit 14): asset rule changes, first P2SH asset sigops
     MAX_VERSION_BITS_DEPLOYMENTS
     // NOTE: Also add new deployments to VersionBitsDeploymentInfo in versionbits.cpp
 };

@@ -603,6 +603,8 @@ bool AreCoinbaseCheckAssetsDeployed();
 bool AreP2SHAssetsAllowed();
 
 bool IsTransferOverflowCheckDeployed();
+/** Is assets_v2 (bit 14) active for the block after pindexPrev? Uses the block's own context, not the tip. */
+bool IsAssetsV2ActiveAfter(const CBlockIndex* pindexPrev);
 
 // Only used by test framework
 void SetEnforcedValues(bool value);
