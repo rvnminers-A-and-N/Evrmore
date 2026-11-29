@@ -4332,8 +4332,9 @@ std::set<CTxDestination> CWallet::GetExposedDestinations() const
         // Pay-to-pubkey outputs of ours carry the public key in the output itself
         for (const CTxOut& txout : wtx.tx->vout) {
             txnouttype type;
+            txnouttype scriptType;
             std::vector<std::vector<unsigned char>> vSolutions;
-            if (Solver(txout.scriptPubKey, type, vSolutions) && type == TX_PUBKEY && IsMine(txout) != ISMINE_NO)
+            if (Solver(txout.scriptPubKey, type, scriptType, vSolutions) && type == TX_PUBKEY && IsMine(txout) != ISMINE_NO)
                 setExposed.insert(CPubKey(vSolutions[0]).GetID());
         }
 

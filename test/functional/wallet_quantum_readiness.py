@@ -11,11 +11,11 @@
   (listunspent, validateaddress, getwalletinfo, listexposedaddresses), including assets
 """
 
-from test_framework.test_framework import RavenTestFramework
+from test_framework.test_framework import EvrmoreTestFramework
 from test_framework.util import assert_equal, assert_greater_than, Decimal
 
 
-class WalletQuantumReadinessTest(RavenTestFramework):
+class WalletQuantumReadinessTest(EvrmoreTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3

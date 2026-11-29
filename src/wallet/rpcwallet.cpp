@@ -2806,7 +2806,7 @@ UniValue getwalletinfo(const JSONRPCRequest& request)
             "  \"hdseedid\": \"<hash160>\"          (string, optional) the Hash160 of the HD seed (only present when HD is enabled)\n"
             "  \"hdmasterkeyid\": \"<hash160>\"     (string, optional) alias for hdseedid retained for backwards-compatibility. Will be removed in V0.18.\n"
             "  \"exposed_balance\": x.xxx,        (numeric) " + CURRENCY_UNIT + " held on addresses whose public key is already on chain (see listexposedaddresses)\n"
-            "  \"exposed_utxos\": n,              (numeric) number of unspent outputs, RVN or asset, on such addresses\n"
+            "  \"exposed_utxos\": n,              (numeric) number of unspent outputs, EVR or asset, on such addresses\n"
             "}\n"
             "\nExamples:\n"
             + HelpExampleCli("getwalletinfo", "")
@@ -2847,7 +2847,7 @@ UniValue getwalletinfo(const JSONRPCRequest& request)
     if (!setExposed.empty()) {
         std::vector<COutput> vCoins;
         std::map<std::string, std::vector<COutput> > mapAssetCoins;
-        pwallet->AvailableCoinsAll(vCoins, mapAssetCoins, true, true, false, nullptr, 1, MAX_MONEY, MAX_MONEY, 0, 0, 9999999); // RVN and assets, unsafe included
+        pwallet->AvailableCoinsAll(vCoins, mapAssetCoins, true, true, false, nullptr, 1, MAX_MONEY, MAX_MONEY, 0, 0, 9999999); // EVR and assets, unsafe included
         for (const COutput& out : vCoins) {
             CTxDestination dest;
             if (ExtractDestination(out.tx->tx->vout[out.i].scriptPubKey, dest) && setExposed.count(dest)) {
@@ -2890,7 +2890,7 @@ UniValue listexposedaddresses(const JSONRPCRequest& request)
             "  {\n"
             "    \"address\" : \"address\",   (string) the address\n"
             "    \"amount\" : x.xxx,          (numeric) " + CURRENCY_UNIT + " still held there, including unconfirmed\n"
-            "    \"utxos\" : n,               (numeric) number of unspent outputs there, RVN and assets\n"
+            "    \"utxos\" : n,               (numeric) number of unspent outputs there, EVR and assets\n"
             "    \"assets\" : {               (object) assets still held there\n"
             "      \"name\" : x.xxx\n"
             "    }\n"
@@ -2918,7 +2918,7 @@ UniValue listexposedaddresses(const JSONRPCRequest& request)
 
     std::vector<COutput> vCoins;
     std::map<std::string, std::vector<COutput> > mapAssetCoins;
-    pwallet->AvailableCoinsAll(vCoins, mapAssetCoins, true, true, false, nullptr, 1, MAX_MONEY, MAX_MONEY, 0, 0, 9999999); // RVN and assets, unsafe included
+    pwallet->AvailableCoinsAll(vCoins, mapAssetCoins, true, true, false, nullptr, 1, MAX_MONEY, MAX_MONEY, 0, 0, 9999999); // EVR and assets, unsafe included
     for (const COutput& out : vCoins) {
         CTxDestination dest;
         if (ExtractDestination(out.tx->tx->vout[out.i].scriptPubKey, dest) && setExposed.count(dest)) {

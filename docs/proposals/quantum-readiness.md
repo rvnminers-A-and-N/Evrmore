@@ -1,4 +1,16 @@
-# Quantum readiness
+# Quantum readiness (Evrmore port)
+
+This is the design of the Ravencoin `wallet-quantum-readiness` branch
+(Sisyphus/ravencoin), ported to Evrmore 1.1.0 with only names changed: the
+wallet code is the same in both. Line numbers below refer to Ravencoin
+v4.8.0; on Evrmore v1.1.0 `GetScriptForMining` is at src/wallet/wallet.cpp
+line 4525. "RVN" in the text reads as "EVR" for this chain.
+
+Evrmore adds one exposure route that Ravencoin does not have: keys shared
+with Ravencoin through the genesis airdrop (a Ravencoin spend that revealed
+a public key exposes the EVR on the same key hash, and the reverse). That
+and the proposed `importexposedhashes` RPC are in
+docs/proposals/quantum-both-chains.md section 1 on the Ravencoin repo.
 
 What a large quantum computer would mean for Ravencoin, what wallets can
 do now without a consensus change, what a post-quantum signature soft
