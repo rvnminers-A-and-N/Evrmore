@@ -40,6 +40,12 @@ struct BIP9Deployment {
     uint32_t nOverrideMinerConfirmationWindow;
     /** Use to override the the activation threshold on a specific BIP */
     uint32_t nOverrideRuleChangeActivationThreshold;
+
+    /**
+     * Special value for nStartTime: the deployment is active from the genesis
+     * block on, without signalling. Only devnet uses it.
+     */
+    static constexpr int64_t ALWAYS_ACTIVE = -1;
 };
 
 /**
@@ -81,6 +87,13 @@ struct Params {
     bool fPowNoRetargeting;
     int64_t nPowTargetSpacing;
     int64_t nPowTargetTimespan;
+    /** Number of blocks DarkGravityWave averages over */
+    int64_t nDGWPastBlocks = 180; // ~3hr
+    /**
+     * If not zero: once a block is this many seconds later than its parent, its
+     * target doubles for every further nPowTargetSpacing, up to powLimit.
+     */
+    int64_t nPowEasingDelay = 0;
     int64_t DifficultyAdjustmentInterval() const { return nPowTargetTimespan / nPowTargetSpacing; }
     uint256 nMinimumChainWork;
     uint256 defaultAssumeValid;

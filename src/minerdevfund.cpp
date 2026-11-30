@@ -19,6 +19,12 @@ std::vector<std::string> vTestnetDevFundAddr = {
 "muFMkxZeEpptRMNK1zWvsi2aPRNULCin3s"
 };
 
+// Devnet has the testnet funds with its own prefix. The fund is off there by default.
+std::vector<std::string> vDevnetDevFundAddr = {
+"vUxdNLhuQ8VPLYun6C3RMjHBF3eUqACYyn",
+"vMM2SEph9cZHbTJ8XoWd4Lk6c1nHL3vcvX"
+};
+
 // Percentage of the block reward to be sent to the fund.
 static constexpr int MINER_FUND_RATIO = 10;
 
@@ -35,6 +41,8 @@ std::vector<CTxDestination> GetMinerDevFundWhitelist(const Consensus::Params &pa
     } else {
 		if (bNetwork.fOnTestnet || bNetwork.fOnRegtest) {
 			vMinerDevFundAddress = vTestnetDevFundAddr ;
+		} else if (bNetwork.fOnDevnet) {
+			vMinerDevFundAddress = vDevnetDevFundAddr;
 		} else {
 			vMinerDevFundAddress = vMainnetDevFundAddr;
 		}

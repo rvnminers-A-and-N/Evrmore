@@ -22,7 +22,7 @@ unsigned int static DarkGravityWave(const CBlockIndex* pindexLast, const CBlockH
 
     unsigned int nProofOfWorkLimit = UintToArith256(params.powLimit).GetCompact();
     const arith_uint256 bnPowLimit = UintToArith256(params.powLimit);
-    int64_t nPastBlocks = 180; // ~3hr
+    const int64_t nPastBlocks = params.nDGWPastBlocks;
 
     // make sure we have at least (nPastBlocks + 1) blocks, otherwise just return powLimit
     if (!pindexLast || pindexLast->nHeight < nPastBlocks) {
@@ -96,6 +96,15 @@ unsigned int static DarkGravityWave(const CBlockIndex* pindexLast, const CBlockH
     // Retarget
     bnNew *= nActualTimespan;
     bnNew /= nTargetTimespan;
+
+    // Let the chain go on when the hash rate that set the difficulty is gone: a
+    // block that comes late gets an easier target. See docs/devnet.md.
+    if (params.nPowEasingDelay > 0) {
+        int64_t nLate = pblock->GetBlockTime() - pindexLast->GetBlockTime() - params.nPowEasingDelay;
+        for (; nLate > 0 && bnNew < bnPowLimit; nLate -= params.nPowTargetSpacing) {
+            bnNew <<= 1;
+        }
+    }
 
     if (bnNew > bnPowLimit) {
         bnNew = bnPowLimit;

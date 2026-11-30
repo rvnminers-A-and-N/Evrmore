@@ -222,7 +222,7 @@ UniValue getmininginfo(const JSONRPCRequest& request)
             "  \"networkhashps\": nnn,      (numeric) The network hashes per second\n"
             "  \"hashespersec\": nnn,       (numeric) The hashes per second of built-in miner\n"
             "  \"pooledtx\": n              (numeric) The size of the mempool\n"
-            "  \"chain\": \"xxxx\",           (string) current network name as defined in BIP70 (main, test, regtest)\n"
+            "  \"chain\": \"xxxx\",           (string) current network name as defined in BIP70 (main, test, regtest) or devnet\n"
             "  \"warnings\": \"...\"          (string) any network and blockchain warnings\n"
             "  \"errors\": \"...\"            (string) DEPRECATED. Same as warnings. Only shown when evrmored is started with -deprecatedrpc=getmininginfo\n"
             "}\n"
@@ -656,7 +656,9 @@ UniValue getblocktemplate(const JSONRPCRequest& request)
     arith_uint256 hashTarget = arith_uint256().SetCompact(pblock->nBits);
 
     UniValue aMutable(UniValue::VARR);
-    aMutable.push_back("time");
+    if (consensusParams.nPowEasingDelay == 0) {
+        aMutable.push_back("time"); // where the target depends on the time, the time must stay as given
+    }
     aMutable.push_back("transactions");
     aMutable.push_back("prevblock");
 

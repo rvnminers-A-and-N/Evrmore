@@ -119,6 +119,7 @@ static const int MAX_URI_LENGTH = 255;
 #define QAPP_ORG_DOMAIN "evrmorecoin.org"
 #define QAPP_APP_NAME_DEFAULT "Evrmore-Qt"
 #define QAPP_APP_NAME_TESTNET "Evrmore-Qt-testnet"
+#define QAPP_APP_NAME_DEVNET "Evrmore-Qt-devnet"
 
 /* Default third party browser urls */
 // EVR-TODO: Put Evrmore browser URLs here

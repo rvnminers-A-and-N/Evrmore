@@ -642,6 +642,133 @@ public:
     }
 };
 
+/**
+ * Development network: the rules of the main network, all deployments active,
+ * mined with SHA256d from the genesis block on. docs/devnet.md has the
+ * parameters and the reasons for them.
+ */
+class CDevNetParams : public CChainParams {
+public:
+    CDevNetParams() {
+        strNetworkID = "devnet";
+        consensus.nBIP34Enabled = true;
+        consensus.nBIP65Enabled = true;
+        consensus.nBIP66Enabled = true;
+        consensus.nSegwitEnabled = true;
+        consensus.nCSVEnabled = true;
+
+        consensus.baseReward = 2778 * COIN;
+        consensus.rewardReductionInterval = 1648776; //~ 3.1 years at 1 min block time
+        consensus.enableMinerDevFund = false; // any SHA256 miner can make a block, whatever coinbase it builds
+        consensus.powLimit = uint256S("0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"); // 65536 hashes
+        consensus.evrprogpowLimit = consensus.powLimit; // not used
+        consensus.nPowTargetTimespan = 2016 * 60; // not used, DGW is active from the first block
+        consensus.nPowTargetSpacing = 1 * 60;
+        consensus.nDGWPastBlocks = 24; // 24 minutes
+        consensus.nPowEasingDelay = 5 * 60;
+        consensus.fPowAllowMinDifficultyBlocks = true; // the target depends on the time of the block
+        consensus.fPowNoRetargeting = false;
+        consensus.nRuleChangeActivationThreshold = 108; // 75%
+        consensus.nMinerConfirmationWindow = 144;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = 999999999999ULL;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nOverrideRuleChangeActivationThreshold = 108;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nOverrideMinerConfirmationWindow = 144;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].bit = 6;  // Asset transfer overflow check
+        consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nTimeout = 999999999999ULL;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideRuleChangeActivationThreshold = 108;
+        consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideMinerConfirmationWindow = 144;
+
+        // The best chain should have at least this much work.
+        consensus.nMinimumChainWork = uint256S("0x00");
+
+        // By default assume that the signatures in ancestors of this block are valid.
+        consensus.defaultAssumeValid = uint256S("0x00");
+
+        pchMessageStart[0] = 0x45; // E
+        pchMessageStart[1] = 0x56; // V
+        pchMessageStart[2] = 0x52; // R
+        pchMessageStart[3] = 0x44; // D
+        nDefaultPort = 28820;
+        nPruneAfterHeight = 1000;
+
+        vAirdrop = EmptyAirdrop(); // the airdrop belongs to the holders on the main network
+
+        // Use SHA256 or EvrprogPow depending on this choice
+        fEvrprogpowAsMiningAlgo = false;     // The value is set here but declared as global in primitives/block.h
+
+        const char* pszTimestamp = "Evrmore devnet 1, 30 November 2026";
+        genesis = CreateGenesisBlock(pszTimestamp, CScript() << OP_RETURN, 1795996800, 35546, 0, 0x1f00ffff, 0x30000000, consensus.baseReward, vAirdrop);
+        consensus.hashGenesisBlock = genesis.GetSerializeHash();
+
+        assert(consensus.hashGenesisBlock == uint256S("0x0000215c7586b38ea18a559a3e7e7f237c02a982e30d29abbf340e78efb3ee0f"));
+        assert(genesis.hashMerkleRoot == uint256S("0xd11b7be7d8f89ecd5801ebbfafa62a9772a30abbf469eaba5c98b48f7f8f9183"));
+
+        vFixedSeeds.clear(); // No seeds: nodes are told with -addnode or -connect
+        vSeeds.clear();
+
+        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,132);  // 'v'
+        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,135);  // 'w'
+        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,232);  // 'b', or '8' if uncompressed
+        base58Prefixes[EXT_PUBLIC_KEY] = {0x03, 0x0E, 0x82, 0x45};           // "edub"
+        base58Prefixes[EXT_SECRET_KEY] = {0x03, 0x0E, 0x7E, 0x0A};           // "edrv"
+
+        // Evrmore BIP44 cointype, the one of all test networks
+        nExtCoinType = 1;
+
+        fDefaultConsistencyChecks = false;
+        fRequireStandard = false;
+        fMineBlocksOnDemand = false;
+        fMiningRequiresPeers = false;
+
+        checkpointData = (CCheckpointData) {
+            {
+            }
+        };
+
+        chainTxData = ChainTxData{
+            0,
+            0,
+            0
+        };
+
+        // Burn Amounts
+        nIssueAssetBurnAmount = 500 * COIN;
+        nReissueAssetBurnAmount = 100 * COIN;
+        nIssueSubAssetBurnAmount = 100 * COIN;
+        nIssueUniqueAssetBurnAmount = 5 * COIN;
+        nIssueMsgChannelAssetBurnAmount = 100 * COIN;
+        nIssueQualifierAssetBurnAmount = 1000 * COIN;
+        nIssueSubQualifierAssetBurnAmount = 100 * COIN;
+        nIssueRestrictedAssetBurnAmount = 1500 * COIN;
+        nAddNullQualifierTagBurnAmount = .1 * COIN;
+
+        // Burn Addresses
+        strIssueAssetBurnAddress = "vEissueAssetXXXXXXXXXXXXXXXXZt1TKa";
+        strReissueAssetBurnAddress = "vEReissueAssetXXXXXXXXXXXXXXWCBKyR";
+        strIssueSubAssetBurnAddress = "vEissueSubAssetXXXXXXXXXXXXXXyq78q";
+        strIssueUniqueAssetBurnAddress = "vEissueUniqueAssetXXXXXXXXXXVUTkea";
+        strIssueMsgChannelAssetBurnAddress = "vEissueMsgChanneLAssetXXXXXXUAwhs2";
+        strIssueQualifierAssetBurnAddress = "vEissueQuaLifierXXXXXXXXXXXXUE9Wur";
+        strIssueSubQualifierAssetBurnAddress = "vEissueSubQuaLifierXXXXXXXXXXMQETW";
+        strIssueRestrictedAssetBurnAddress = "vEissueRestrictedXXXXXXXXXXXcg3XfK";
+        strAddNullQualifierTagBurnAddress = "vEaddTagBurnXXXXXXXXXXXXXXXXbCtYkC";
+
+        // Global Burn Address
+        strGlobalBurnAddress = "vEBurnXXXXXXXXXXXXXXXXXXXXXXW3pEUF";
+
+        nMaxReorganizationDepth = 60; // 60 at 1 minute block timespan is +/- 60 minutes.
+        nMinReorganizationPeers = 4;
+        nMinReorganizationAge = 60 * 60 * 12; // 12 hours
+
+        // A development chain may rest for days. Nodes that start again must still
+        // serve it to their peers and hand out block templates.
+        nDefaultMaxTipAge = 30 * 24 * 60 * 60;
+    }
+};
+
 static std::unique_ptr<CChainParams> globalChainParams;
 
 const CChainParams &GetParams() {
@@ -676,6 +803,8 @@ std::unique_ptr<CChainParams> CreateChainParams(const std::string& chain)
         return std::unique_ptr<CChainParams>(new CTestNetParams());
     else if (chain == CBaseChainParams::REGTEST)
         return std::unique_ptr<CChainParams>(new CRegTestParams());
+    else if (chain == CBaseChainParams::DEVNET)
+        return std::unique_ptr<CChainParams>(new CDevNetParams());
     throw std::runtime_error(strprintf("%s: Unknown chain %s.", __func__, chain));
 }
 

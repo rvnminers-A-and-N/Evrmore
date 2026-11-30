@@ -228,6 +228,11 @@ void PaymentServer::ipcParseCommandLine(int argc, char* argv[])
                     tempChainParams = CreateChainParams(CBaseChainParams::TESTNET);
                     if (IsValidDestinationString(r.address.toStdString(), *tempChainParams)) {
                         SelectParams(CBaseChainParams::TESTNET);
+                    } else {
+                        tempChainParams = CreateChainParams(CBaseChainParams::DEVNET);
+                        if (IsValidDestinationString(r.address.toStdString(), *tempChainParams)) {
+                            SelectParams(CBaseChainParams::DEVNET);
+                        }
                     }
                 }
             }
@@ -246,6 +251,10 @@ void PaymentServer::ipcParseCommandLine(int argc, char* argv[])
                 else if (request.getDetails().network() == "test")
                 {
                     SelectParams(CBaseChainParams::TESTNET);
+                }
+                else if (request.getDetails().network() == "devnet")
+                {
+                    SelectParams(CBaseChainParams::DEVNET);
                 }
             }
         }
