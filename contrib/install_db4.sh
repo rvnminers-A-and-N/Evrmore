@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Copyright (c) 2017-2019 The Bitcoin Core developers
 # Copyright (c) 2022 The Evrmore Core developers
 # Copyright (c) 2025 The Echelon Technology Group developers
@@ -139,26 +139,10 @@ fi
 # Apply comprehensive C++11 compatibility patches
 print_status "Applying C++11 compatibility patches..."
 
-# First, rename __atomic_compare_exchange (with two underscores) to avoid conflicts
-print_status "Renaming __atomic_compare_exchange to __atomic_compare_exchange_db..."
-sed -i 's/__atomic_compare_exchange/__atomic_compare_exchange_db/g' dbinc/atomic.h
-
-# Now rename atomic_compare_exchange (without underscores) - using word boundaries to avoid matching the above
-print_status "Renaming atomic_compare_exchange to atomic_compare_exchange_db..."
-sed -i 's/\<atomic_compare_exchange\>/atomic_compare_exchange_db/g' dbinc/atomic.h
-sed -i 's/\<atomic_compare_exchange\>/atomic_compare_exchange_db/g' mutex/mut_method.c
-sed -i 's/\<atomic_compare_exchange\>/atomic_compare_exchange_db/g' mutex/mut_win32.c
-sed -i 's/\<atomic_compare_exchange\>/atomic_compare_exchange_db/g' mutex/mut_tas.c
-sed -i 's/\<atomic_compare_exchange\>/atomic_compare_exchange_db/g' dbinc/mutex_int.h
-
-# Now apply sed commands for atomic_init
-print_status "Renaming atomic_init to atomic_init_db..."
-sed -i 's/\<atomic_init\>/atomic_init_db/g' dbinc/atomic.h
-sed -i 's/\<atomic_init\>/atomic_init_db/g' mp/mp_fget.c
-sed -i 's/\<atomic_init\>/atomic_init_db/g' mp/mp_mvcc.c
-sed -i 's/\<atomic_init\>/atomic_init_db/g' mp/mp_region.c
-sed -i 's/\<atomic_init\>/atomic_init_db/g' mutex/mut_method.c
-sed -i 's/\<atomic_init\>/atomic_init_db/g' mutex/mut_tas.c
+# The same names are used by compiler builtins and by the C11 atomics.
+print_status "Renaming atomic_compare_exchange and atomic_init..."
+sed -i.old 's/atomic_compare_exchange/atomic_compare_exchange_db/g' dbinc/atomic.h dbinc/mutex_int.h mutex/mut_method.c mutex/mut_win32.c mutex/mut_tas.c
+sed -i.old2 's/atomic_init/atomic_init_db/g' dbinc/atomic.h mp/mp_fget.c mp/mp_mvcc.c mp/mp_region.c mutex/mut_method.c mutex/mut_tas.c
 
 # Update config.guess and config.sub
 # The packaged copies are from 2009 and fail on newer systems. Use one pinned version from
@@ -199,19 +183,6 @@ fetch_config_file() {
 fetch_config_file config.guess "${CONFIG_GUESS_HASH}" || exit 1
 fetch_config_file config.sub "${CONFIG_SUB_HASH}" || exit 1
 
-# DO NOT Apply the mutex_fcntl fix from manual approach, this is causing a segmentation fault on QT when compiling on Ubuntu 25+, using POSIX pthreads flag instead
-#print_status "Applying mutex_fcntl fix to dist/configure..."
-#if [ -f "dist/configure" ]; then
-#    # First, let's check if the line exists and what it looks like
-#    if grep -n '\*mut_pthread\*|\*mut_tas\*|\*mut_win32\*)' dist/configure > /dev/null; then
-#        # Apply the fix
-#        sed -i 's/\*mut_pthread\*|\*mut_tas\*|\*mut_win32\*)/\*mut_pthread\*|\*mut_tas\*|\*mut_win32\*|\*mut_fcntl\*)/g' dist/configure
-#        print_status "mutex_fcntl fix applied successfully"
-#    else
-#        print_warning "Could not find the expected pattern in dist/configure - skipping mutex_fcntl fix"
-#    fi
-#fi
-
 # Configure and build
 print_status "Configuring Berkeley DB..."
 cd build_unix/
@@ -223,6 +194,10 @@ else
     SOURCE_PATH="${BDB_PREFIX}/${BDB_VERSION}"
 fi
 
+# Name the mutex implementation: the configure test programs do not compile with current compilers, and
+# the fcntl fallback crashes the GUI on Ubuntu 25 and later. The -Wno-error flags let the rest of the
+# configure tests (C89) compile with GCC 14 and later.
+CFLAGS="${CFLAGS:--O2} -std=gnu17 -Wno-error=implicit-function-declaration -Wno-error=implicit-int" \
 "${SOURCE_PATH}/dist/configure" \
   --enable-cxx \
   --prefix="${BDB_PREFIX}" \
@@ -230,7 +205,7 @@ fi
   "${@}"
 
 print_status "Building Berkeley DB (this may take a while)..."
-make -j$(nproc)
+make -j"$(nproc 2>/dev/null || getconf _NPROCESSORS_ONLN)"
 
 print_status "Installing Berkeley DB..."
 make install
