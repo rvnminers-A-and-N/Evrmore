@@ -3495,7 +3495,7 @@ bool static ConnectTip(CValidationState& state, const CChainParams& chainparams,
 
 #ifdef ENABLE_WALLET
     if (vpwallets.size()) {
-        CheckRewardDistributions(vpwallets[0]);
+        CheckRewardDistributions();
     }
 #endif
     /** RVN END */
