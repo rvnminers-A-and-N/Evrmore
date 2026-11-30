@@ -1357,7 +1357,7 @@ static const CRPCCommand commands[] =
     { "addressindex",       "getaddressbalance",      &getaddressbalance,      {"addresses","includeAssets"} },
 
     /* Blockchain */
-    { "blockchain",         "getspentinfo",           &getspentinfo,           {} },
+    { "blockchain",         "getspentinfo",           &getspentinfo,           {"txid_index"} },
 
     /* Not shown in help */
     { "hidden",             "setmocktime",            &setmocktime,            {"timestamp"}},
