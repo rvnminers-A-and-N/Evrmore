@@ -1,7 +1,7 @@
 Build instructions for Evrmore on Ubuntu
 ========================================
 
-Tested on Ubuntu 24.04 LTS (GCC 13, Boost 1.83, OpenSSL 3.0) and Ubuntu 26.04 LTS (GCC 15, Boost 1.90,
+For Ubuntu 24.04 LTS (GCC 13, Boost 1.83, OpenSSL 3.0) and Ubuntu 26.04 LTS (GCC 15, Boost 1.90,
 OpenSSL 3.5). The minimum versions are Boost 1.74 and miniupnpc API 17 (2.1).
 
 This method uses the libraries of the distribution and gives you shared binaries for your own machine. Only
