@@ -393,11 +393,11 @@ void EvrmoreGUI::createActions()
     manageAssetAction->setFont(font);
     tabGroup->addAction(manageAssetAction);
 
-    messagingAction = new QAction(platformStyle->SingleColorIcon(":/icons/editcopy"), tr("&Messaging"), this);
-    messagingAction->setStatusTip(tr("Coming Soon"));
+    messagingAction = new QAction(platformStyle->SingleColorIconOnOff(":/icons/messaging_selected", ":/icons/messaging"), tr("M&essaging"), this);
+    messagingAction->setStatusTip(tr("Messages of the channels you are subscribed to"));
     messagingAction->setToolTip(messagingAction->statusTip());
     messagingAction->setCheckable(true);
-//    messagingAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_9));
+    messagingAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_9));
     messagingAction->setFont(font);
     tabGroup->addAction(messagingAction);
 
@@ -442,7 +442,8 @@ void EvrmoreGUI::createActions()
     connect(manageAssetAction, SIGNAL(triggered()), this, SLOT(gotoManageAssetsPage()));
     connect(restrictedAssetAction, SIGNAL(triggered()), this, SLOT(showNormalIfMinimized()));
     connect(restrictedAssetAction, SIGNAL(triggered()), this, SLOT(gotoRestrictedAssetsPage()));
-    // TODO add messaging actions to go to messaging page when clicked
+    connect(messagingAction, SIGNAL(triggered()), this, SLOT(showNormalIfMinimized()));
+    connect(messagingAction, SIGNAL(triggered()), this, SLOT(gotoMessagingPage()));
     // TODO add voting actions to go to voting page when clicked
 #endif // ENABLE_WALLET
 
@@ -628,9 +629,9 @@ void EvrmoreGUI::createToolBars()
         m_toolbar->addAction(createAssetAction);
         m_toolbar->addAction(transferAssetAction);
         m_toolbar->addAction(manageAssetAction);
-//        m_toolbar->addAction(messagingAction);
-//        m_toolbar->addAction(votingAction);
         m_toolbar->addAction(restrictedAssetAction);
+        m_toolbar->addAction(messagingAction);
+//        m_toolbar->addAction(votingAction);
 
         QString openSansFontString = "font: normal 22pt \"Open Sans\";";
         QString normalString = "font: normal 22pt \"Arial\";";
@@ -1047,7 +1048,7 @@ void EvrmoreGUI::setWalletActionsEnabled(bool enabled)
     transferAssetAction->setEnabled(false);
     createAssetAction->setEnabled(false);
     manageAssetAction->setEnabled(false);
-    messagingAction->setEnabled(false);
+    messagingAction->setEnabled(enabled); // the page tells whether messaging can be used
     votingAction->setEnabled(false);
     restrictedAssetAction->setEnabled(false);
     /** RVN END */
@@ -1225,6 +1226,12 @@ void EvrmoreGUI::gotoRestrictedAssetsPage()
     restrictedAssetAction->setChecked(true);
     if (walletFrame) walletFrame->gotoRestrictedAssetsPage();
 };
+
+void EvrmoreGUI::gotoMessagingPage()
+{
+    messagingAction->setChecked(true);
+    if (walletFrame) walletFrame->gotoMessagingPage();
+}
 /** RVN END */
 #endif // ENABLE_WALLET
 
@@ -1514,6 +1521,12 @@ void EvrmoreGUI::incomingTransaction(const QString& date, int unit, const CAmoun
         msg += tr("Address: %1\n").arg(address);
     message((amount)<0 ? tr("Sent transaction") : tr("Incoming transaction"),
              msg, CClientUIInterface::MSG_INFORMATION);
+}
+
+void EvrmoreGUI::setUnreadMessages(int count)
+{
+    messagingAction->setText(count ? tr("M&essaging (%1)").arg(count) : tr("M&essaging"));
+    messagingAction->setToolTip(count ? tr("Unread messages: %1").arg(count) : messagingAction->statusTip());
 }
 
 void EvrmoreGUI::checkAssets()

@@ -25,6 +25,8 @@ class AssetsDialog;
 class CreateAssetDialog;
 class ReissueAssetDialog;
 class RestrictedAssetsDialog;
+class CoreMessagingBackend;
+class MessagingPage;
 
 QT_BEGIN_NAMESPACE
 class QModelIndex;
@@ -82,6 +84,8 @@ private:
     CreateAssetDialog *createAssetsPage;
     ReissueAssetDialog *manageAssetsPage;
     RestrictedAssetsDialog *restrictedAssetsPage;
+    CoreMessagingBackend *messagingBackend;
+    MessagingPage *messagingPage;
     /** RVN END */
 
 public Q_SLOTS:
@@ -139,9 +143,14 @@ public Q_SLOTS:
     void gotoManageAssetsPage();
     void gotoRestrictedAssetsPage();
 
+    /** Switch to the messages and channels page */
+    void gotoMessagingPage();
+
     /** RVN END */
 
 Q_SIGNALS:
+    /** Number of unread messages on message channels */
+    void unreadMessagesChanged(int count);
     /** Signal that we want to show the main window */
     void showNormalIfMinimized();
     /**  Fired when a message should be reported to the user */

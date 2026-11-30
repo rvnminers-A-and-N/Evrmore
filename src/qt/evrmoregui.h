@@ -246,6 +246,9 @@ public Q_SLOTS:
     /** Show incoming transaction notification for new transactions. */
     void incomingTransaction(const QString& date, int unit, const CAmount& amount, const QString& type, const QString& address, const QString& label, const QString& assetName);
 
+    /** Show the number of unread messages at the messaging button */
+    void setUnreadMessages(int count);
+
     /** Show the assets button if assets are active */
     void checkAssets();
 
@@ -276,6 +279,9 @@ private Q_SLOTS:
     void gotoCreateAssetsPage();
     void gotoManageAssetsPage();
     void gotoRestrictedAssetsPage();
+
+    /** Switch to the messages and channels page */
+    void gotoMessagingPage();
     /** RVN END */
 
 #endif // ENABLE_WALLET
