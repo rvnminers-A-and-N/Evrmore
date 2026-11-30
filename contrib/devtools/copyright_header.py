@@ -458,13 +458,13 @@ def update_cmd(argv):
 
 def get_header_lines(header, start_year, end_year):
     lines = header.split('\n')[1:-1]
-    lines[0] = lines[0] % year_range_to_str(start_year, end_year)
-    return [line + '\n' for line in lines]
+    years = year_range_to_str(start_year, end_year)
+    return [line.replace('%s', years) + '\n' for line in lines]
 
 CPP_HEADER = '''
 // Copyright (c) 2009-2016 The Bitcoin Core developers
 // Copyright (c) 2017-2020 The Raven Core developers
-// Copyright (c) 2022-%s The Evrmore Core developers
+// Copyright (c) %s The Evrmore Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 '''
@@ -475,7 +475,7 @@ def get_cpp_header_lines_to_insert(start_year, end_year):
 PYTHON_HEADER = '''
 # Copyright (c) 2009-2016 The Bitcoin Core developers
 # Copyright (c) 2017-2020 The Raven Core developers
-# Copyright (c) 2022-%s The Evrmore Core developers
+# Copyright (c) %s The Evrmore Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 '''
@@ -542,7 +542,7 @@ def exec_insert_header(filename, style):
 ################################################################################
 
 INSERT_USAGE = """
-Inserts a copyright header for "The Raven Core developers" at the top of the
+Inserts a copyright header for "The Evrmore Core developers" at the top of the
 file in either Python or C++ style as determined by the file extension. If the
 file is a Python file and it has a '#!' starting the first line, the header is
 inserted in the line below it.
@@ -556,7 +556,7 @@ where <year_introduced> is according to the 'git log' history. If
 
 "<current_year>"
 
-If the file already has a copyright for "The Raven Core developers", the
+If the file already has a copyright for "The Evrmore Core developers", the
 script will exit.
 
 Usage:
