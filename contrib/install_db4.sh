@@ -161,75 +161,43 @@ sed -i 's/\<atomic_init\>/atomic_init_db/g' mutex/mut_method.c
 sed -i 's/\<atomic_init\>/atomic_init_db/g' mutex/mut_tas.c
 
 # Update config.guess and config.sub
+# The packaged copies are from 2009 and fail on newer systems. Use one pinned version from
+# https://git.savannah.gnu.org/cgit/config.git and refuse anything that does not match its hash.
 print_status "Updating config.guess and config.sub for modern systems..."
 
-# Try to download from multiple sources
-CONFIG_GUESS_URLS=(
-    'https://raw.githubusercontent.com/gcc-mirror/gcc/master/config.guess'
-    'https://git.savannah.gnu.org/cgit/config.git/plain/config.guess'
-    'http://git.savannah.gnu.org/cgit/config.git/plain/config.guess'
-)
+CONFIG_COMMIT='55eaf3e779455c4e5cc9f82efb5278be8f8f900b'
+CONFIG_GUESS_HASH='2d1ff7bca773d2ec3c6217118129220fa72d8adda67c7d2bf79994b3129232c1'
+CONFIG_SUB_HASH='3a4befde9bcdf0fdb2763fc1bfa74e8696df94e1ad7aac8042d133c8ff1d2e32'
 
-CONFIG_SUB_URLS=(
-    'https://raw.githubusercontent.com/gcc-mirror/gcc/master/config.sub'
-    'https://git.savannah.gnu.org/cgit/config.git/plain/config.sub'
-    'http://git.savannah.gnu.org/cgit/config.git/plain/config.sub'
-)
-
-# Function to try downloading from multiple URLs
-download_with_fallback() {
-    local filename="$1"
-    shift
-    local urls=("$@")
-
-    for url in "${urls[@]}"; do
-        print_status "Trying to download ${filename} from ${url}..."
-        if check_exists curl; then
-            if curl -fsSL "${url}" -o "${filename}.tmp" 2>/dev/null; then
-                # Check if we got an HTML file instead of the script
-                if ! head -n1 "${filename}.tmp" | grep -q "^#!" ; then
-                    print_warning "Got HTML instead of script from ${url}, trying next source..."
-                    rm -f "${filename}.tmp"
-                    continue
-                fi
-                mv "${filename}.tmp" "${filename}"
-                chmod +x "${filename}"
-                print_status "Successfully downloaded ${filename}"
+# Args: <file name> <sha256_hash>
+fetch_config_file() {
+    local name="$1" hash="$2" tmp="dist/$1.tmp" attempt url
+    for attempt in 1 2 3; do
+        for url in \
+            "https://git.savannah.gnu.org/cgit/config.git/plain/${name}?id=${CONFIG_COMMIT}" \
+            "https://gitweb.git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=${name};hb=${CONFIG_COMMIT}"; do
+            rm -f "${tmp}"
+            if check_exists curl; then
+                curl -fsSL --max-time 60 "${url}" -o "${tmp}" 2>/dev/null || true
+            else
+                wget -q --timeout=60 "${url}" -O "${tmp}" 2>/dev/null || true
+            fi
+            if [ -s "${tmp}" ] && sha256_check "${hash}" "${tmp}" >/dev/null 2>&1; then
+                mv "${tmp}" "dist/${name}"
+                chmod +x "dist/${name}"
+                print_status "Verified ${name}"
                 return 0
             fi
-        else
-            if wget -q "${url}" -O "${filename}.tmp" 2>/dev/null; then
-                if ! head -n1 "${filename}.tmp" | grep -q "^#!" ; then
-                    print_warning "Got HTML instead of script from ${url}, trying next source..."
-                    rm -f "${filename}.tmp"
-                    continue
-                fi
-                mv "${filename}.tmp" "${filename}"
-                chmod +x "${filename}"
-                print_status "Successfully downloaded ${filename}"
-                return 0
-            fi
-        fi
-        rm -f "${filename}.tmp"
+        done
+        sleep 5
     done
-
+    rm -f "${tmp}"
+    echo "Could not download a verified ${name}" >&2
     return 1
 }
 
-# Remove old files
-rm -f "dist/config.guess" "dist/config.sub"
-
-# Try to download config.guess
-if ! download_with_fallback "dist/config.guess" "${CONFIG_GUESS_URLS[@]}"; then
-    print_warning "Could not download config.guess from any source"
-    print_warning "Continuing with original config.guess (build may fail on newer systems)"
-fi
-
-# Try to download config.sub
-if ! download_with_fallback "dist/config.sub" "${CONFIG_SUB_URLS[@]}"; then
-    print_warning "Could not download config.sub from any source"
-    print_warning "Continuing with original config.sub (build may fail on newer systems)"
-fi
+fetch_config_file config.guess "${CONFIG_GUESS_HASH}" || exit 1
+fetch_config_file config.sub "${CONFIG_SUB_HASH}" || exit 1
 
 # DO NOT Apply the mutex_fcntl fix from manual approach, this is causing a segmentation fault on QT when compiling on Ubuntu 25+, using POSIX pthreads flag instead
 #print_status "Applying mutex_fcntl fix to dist/configure..."
