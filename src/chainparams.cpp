@@ -17,7 +17,6 @@
 #include <assert.h>
 #include "chainparamsseeds.h"
 #include "airdrop.h"
-#include "airdropitems.h"   // The two airdrop arrays are declared as global in airdrop.cpp but initialized here
 
 
 static CBlock CreateGenesisBlock(const char* pszTimestamp, const CScript& genesisOutputScript, uint32_t nTime, uint32_t nNonce, uint64_t nNonce64, 
@@ -248,8 +247,7 @@ public:
         nDefaultPort = 8820;	// currently unassigned by IANA
         nPruneAfterHeight = 100000;
 
-        //vAirdrop = LoadAirdrop();
-        vAirdrop = AirdropDataManager::GetMainnetAirdrop();
+        const std::vector<AirdropScriptItem>& vAirdrop = LoadAirdrop();
 
         // Use SHA256 or EvrprogPow depending on this choice
         fEvrprogpowAsMiningAlgo = true;     // The value is set here but declared as global in primitives/block.h
@@ -412,9 +410,7 @@ public:
         nDefaultPort = 18820;	// currently unassigned by IANA
         nPruneAfterHeight = 1000;
 
-        vAirdrop = AirdropDataManager::GetMainnetAirdrop();
-        //vAirdrop = EmptyAirdrop();
-        //vAirdrop = LoadAirdrop();
+        const std::vector<AirdropScriptItem>& vAirdrop = LoadAirdrop();
 
         // Use SHA256 or EvrprogPow depending on this choice
         fEvrprogpowAsMiningAlgo = false;     // The value is set here but declared as global in primitives/block.h
@@ -566,9 +562,7 @@ public:
         nDefaultPort = 18444;   // same as bitcoin
         nPruneAfterHeight = 1000;
 
-        vAirdrop = AirdropDataManager::GetMainnetAirdrop();
-        //vAirdrop = EmptyAirdrop();
-        //vAirdrop = LoadAirdrop();
+        const std::vector<AirdropScriptItem>& vAirdrop = LoadAirdrop();
 
         // Use SHA256 or EvrprogPow depending on this choice
         fEvrprogpowAsMiningAlgo = false;     // The value is set here but declared as global in primitives/block.h

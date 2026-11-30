@@ -7,32 +7,23 @@
 #define EVRMORE_AIRDROP_H
 
 #include "primitives/transaction.h"
-#include <memory>
 
-// Now in airdropitems.h
-/*struct AirdropAddressItem {
-    std::string hashaddr;
+#include <string_view>
+#include <vector>
+
+struct AirdropAddressItem {
+    // A string_view keeps the 50,000-entry tables in airdropitems.h constant-initialised. With std::string,
+    // GCC 13 builds one huge dynamic initialiser and needs over an hour and about 100 GB of RAM to compile it.
+    std::string_view hashaddr;
     CAmount amount;
-};*/
+};
 
 struct AirdropScriptItem {
     CScript script;
     CAmount amount;
 };
 
-// Lazy loading singleton for airdrop/chainparams compile optimization
-class AirdropDataManager {
-public:
-    static const std::vector<AirdropScriptItem>& GetMainnetAirdrop();
-    static std::vector<AirdropScriptItem> GetEmptyAirdrop();
-
-private:
-    static std::unique_ptr<std::vector<AirdropScriptItem>> mainnetAirdrop;
-    static void LoadMainnetAirdrop();
-};
-
-// Old Methods
-//std::vector<AirdropScriptItem> LoadAirdrop();
-//std::vector<AirdropScriptItem> EmptyAirdrop();
+/** The outputs the airdrop adds to the genesis block, in genesis order. Built once and kept. */
+const std::vector<AirdropScriptItem>& LoadAirdrop();
 
 #endif // EVRMORE_AIRDROP_H

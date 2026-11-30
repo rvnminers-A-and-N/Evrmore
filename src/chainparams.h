@@ -12,7 +12,6 @@
 #include "consensus/params.h"
 #include "primitives/block.h"
 #include "protocol.h"
-#include "airdrop.h"
 
 #include <memory>
 #include <vector>
@@ -154,7 +153,6 @@ protected:
     std::string strNetworkID;
     CBlock genesis;
     std::vector<SeedSpec6> vFixedSeeds;
-    std::vector<AirdropScriptItem> vAirdrop;
     bool fDefaultConsistencyChecks;
     bool fRequireStandard;
     bool fMineBlocksOnDemand;
