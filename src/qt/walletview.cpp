@@ -10,9 +10,13 @@
 #include "askpassphrasedialog.h"
 #include "evrmoregui.h"
 #include "clientmodel.h"
+#include "assetdetailsdialog.h"
+#include "coreassetdetailsbackend.h"
 #include "coremessagingbackend.h"
+#include "corerewardsbackend.h"
 #include "guiutil.h"
 #include "messagingpage.h"
+#include "rewardspage.h"
 #include "optionsmodel.h"
 #include "overviewpage.h"
 #include "platformstyle.h"
@@ -74,6 +78,11 @@ WalletView::WalletView(const PlatformStyle *_platformStyle, QWidget *parent):
     messagingBackend = new CoreMessagingBackend(this);
     messagingPage = new MessagingPage(platformStyle);
     messagingPage->setBackend(messagingBackend);
+    rewardsBackend = new CoreRewardsBackend(this);
+    rewardsPage = new RewardsPage(platformStyle);
+    rewardsPage->setBackend(rewardsBackend);
+    assetDetailsBackend = new CoreAssetDetailsBackend(this);
+    assetDetailsDialog = new AssetDetailsDialog(platformStyle, assetDetailsBackend, this);
 
     usedSendingAddressesPage = new AddressBookPage(platformStyle, AddressBookPage::ForEditing, AddressBookPage::SendingTab, this);
     usedReceivingAddressesPage = new AddressBookPage(platformStyle, AddressBookPage::ForEditing, AddressBookPage::ReceivingTab, this);
@@ -89,6 +98,7 @@ WalletView::WalletView(const PlatformStyle *_platformStyle, QWidget *parent):
     addWidget(manageAssetsPage);
     addWidget(restrictedAssetsPage);
     addWidget(messagingPage);
+    addWidget(rewardsPage);
     /** RVN END */
 
     // Clicking on a transaction on the overview pre-selects the transaction on the transaction history page
@@ -113,6 +123,10 @@ WalletView::WalletView(const PlatformStyle *_platformStyle, QWidget *parent):
     connect(restrictedAssetsPage, SIGNAL(message(QString,QString,unsigned int)), this, SIGNAL(message(QString,QString,unsigned int)));
     connect(messagingPage, SIGNAL(message(QString,QString,unsigned int)), this, SIGNAL(message(QString,QString,unsigned int)));
     connect(messagingPage, SIGNAL(unreadCountChanged(int)), this, SIGNAL(unreadMessagesChanged(int)));
+    connect(overviewPage, SIGNAL(assetDetailsClicked(QString)), this, SLOT(showAssetDetails(QString)));
+    connect(transactionView, SIGNAL(assetDetailsClicked(QString)), this, SLOT(showAssetDetails(QString)));
+    connect(rewardsPage, SIGNAL(assetDetailsRequested(QString)), this, SLOT(showAssetDetails(QString)));
+    connect(assetDetailsDialog->page(), SIGNAL(snapshotRequested(QString)), this, SLOT(requestSnapshot(QString)));
     connect(overviewPage, SIGNAL(assetSendClicked(QModelIndex)), assetsPage, SLOT(focusAsset(QModelIndex)));
     connect(overviewPage, SIGNAL(assetIssueSubClicked(QModelIndex)), createAssetsPage, SLOT(focusSubAsset(QModelIndex)));
     connect(overviewPage, SIGNAL(assetIssueUniqueClicked(QModelIndex)), createAssetsPage, SLOT(focusUniqueAsset(QModelIndex)));
@@ -158,6 +172,9 @@ void WalletView::setEvrmoreGUI(EvrmoreGUI *gui)
         // Pass through checkAssets calls to the GUI
         connect(this, SIGNAL(checkAssets()), gui, SLOT(checkAssets()));
 
+        // Another page asks for the rewards page
+        connect(this, SIGNAL(rewardsPageRequested()), gui, SLOT(gotoRewardsPage()));
+
         // Show the number of unread messages
         connect(this, SIGNAL(unreadMessagesChanged(int)), gui, SLOT(setUnreadMessages(int)));
         gui->setUnreadMessages(messagingPage->unreadCount());
@@ -171,6 +188,8 @@ void WalletView::setClientModel(ClientModel *_clientModel)
     overviewPage->setClientModel(_clientModel);
     sendCoinsPage->setClientModel(_clientModel);
     messagingBackend->setClientModel(_clientModel);
+    rewardsBackend->setClientModel(_clientModel);
+    assetDetailsBackend->setClientModel(_clientModel);
 }
 
 void WalletView::setWalletModel(WalletModel *_walletModel)
@@ -191,6 +210,8 @@ void WalletView::setWalletModel(WalletModel *_walletModel)
     manageAssetsPage->setModel(_walletModel);
     restrictedAssetsPage->setModel(_walletModel);
     messagingBackend->setWalletModel(_walletModel);
+    rewardsBackend->setWalletModel(_walletModel);
+    assetDetailsBackend->setWalletModel(_walletModel);
 
     if (_walletModel)
     {
@@ -481,5 +502,22 @@ void WalletView::gotoRestrictedAssetsPage()
 void WalletView::gotoMessagingPage()
 {
     setCurrentWidget(messagingPage);
+}
+
+void WalletView::gotoRewardsPage()
+{
+    setCurrentWidget(rewardsPage);
+}
+
+void WalletView::showAssetDetails(const QString& name)
+{
+    assetDetailsDialog->showAsset(name);
+}
+
+void WalletView::requestSnapshot(const QString& name)
+{
+    Q_EMIT rewardsPageRequested();
+    rewardsPage->focusAsset(name);
+    assetDetailsDialog->hide();
 }
 /** RVN END */

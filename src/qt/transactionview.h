@@ -82,6 +82,7 @@ private:
     QFrame *dateRangeWidget;
     QDateTimeEdit *dateFrom;
     QDateTimeEdit *dateTo;
+    QAction *assetDetailsAction = nullptr;
     QAction *abandonAction;
     QAction *bumpFeeAction;
 
@@ -97,6 +98,7 @@ private Q_SLOTS:
     void editLabel();
     void copyLabel();
     void copyAssetName();
+    void showAssetDetails();
     void copyAmount();
     void copyTxID();
     void copyTxHex();
@@ -108,6 +110,7 @@ private Q_SLOTS:
 
 Q_SIGNALS:
     void doubleClicked(const QModelIndex&);
+    void assetDetailsClicked(const QString& name);
 
     /**  Fired when a message should be reported to the user */
     void message(const QString &title, const QString &message, unsigned int style);
