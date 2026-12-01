@@ -334,6 +334,11 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
     return parts;
 }
 
+int TransactionRecord::confirmationIcon(int nDepth)
+{
+    return std::min(5, std::max(1, 1 + nDepth * 5 / RecommendedNumConfirmations));
+}
+
 bool TransactionRecord::isAsset() const
 {
     return assetName != "EVR" && type != Swap && type != SwapExecute;
