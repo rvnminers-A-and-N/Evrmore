@@ -11,8 +11,12 @@ from .mininode import (CBlock, uint256_from_str, ser_uint256, hash256, CTxInWitn
 from .script import CScript, OP_TRUE, OP_CHECKSIG, OP_RETURN, CScriptOp, CScriptNum, OP_1
 
 # Create a block (with regtest difficulty)
+# The lowest block version once assets are active (VERSIONBITS_TOP_BITS_ASSETS), so always on Evrmore
+BLOCK_VERSION = 0x30000000
+
 def create_block(hash_prev, coinbase, n_time=None):
     block = CBlock()
+    block.nVersion = BLOCK_VERSION
     if n_time is None:
         import time
         block.nTime = int(time.time()+600)
