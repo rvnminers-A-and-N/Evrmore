@@ -22,10 +22,13 @@ class UacommentTest(EvrmoreTestFramework):
         self.restart_node(0, ["-uacomment=foo"])
         foo_uacomment = self.nodes[0].getnetworkinfo()["subversion"][-17:-1]
         assert_equal(foo_uacomment, "(testnode0; foo)")
+        foo_version = self.nodes[0].getnetworkinfo()["subversion"].split(":")[1].split("(")[0]
 
         self.log.info("test -uacomment max length")
+        # "/Evrmore:<version>(testnode0; " and 256 characters and ")/"
+        length = len("/Evrmore:{}(testnode0; )/".format(foo_version)) + 256
         self.stop_node(0)
-        expected = "Total length of network version string (286) exceeds maximum length (256). Reduce the number or size of uacomments."
+        expected = "Total length of network version string (" + str(length) + ") exceeds maximum length (256). Reduce the number or size of uacomments."
         self.assert_start_raises_init_error(0, ["-uacomment=" + 'a' * 256], expected)
 
         self.log.info("test -uacomment unsafe characters")
