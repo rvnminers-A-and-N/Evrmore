@@ -818,7 +818,7 @@ void EvrmoreGUI::createToolBars()
                             }
                             this->unitChanged = false;
                             labelCurrentPrice->setText(QString("%1").arg(QString().setNum(next, 'f', this->currentPriceDisplay->Decimals)));
-                            labelCurrentPrice->setToolTip(tr("Brought to you by binance.com"));
+                            labelCurrentPrice->setToolTip(tr("Brought to you by %1").arg(PRICE_HOST));
                         }
                     }
                 }
@@ -831,8 +831,7 @@ void EvrmoreGUI::createToolBars()
         connect(comboEvrUnit, SIGNAL(activated(int)), this, SLOT(currencySelectionChanged(int)));
         // Create the timer
         connect(pricingTimer, SIGNAL(timeout()), this, SLOT(getPriceInfo()));
-        pricingTimer->start(10000);
-        getPriceInfo();
+        setPriceShown(settings.value("fFetchPrice", true).toBool());
         /** RVN END */
 
         // Get the latest Evrmore release and let the user know if they are using the latest version
@@ -929,7 +928,7 @@ void EvrmoreGUI::createToolBars()
                 }
         );
 
-        getLatestVersion();
+        setUpdatesChecked(settings.value("fCheckUpdates", true).toBool());
     }
 }
 
@@ -994,6 +993,12 @@ void EvrmoreGUI::setClientModel(ClientModel *_clientModel)
 
             // Init the currency display from settings
             this->onCurrencyChange(optionsModel->getDisplayCurrencyIndex());
+
+            // The web sites that are asked
+            if (walletFrame) {
+                connect(optionsModel, SIGNAL(fetchPriceChanged(bool)), this, SLOT(setPriceShown(bool)));
+                connect(optionsModel, SIGNAL(checkUpdatesChanged(bool)), this, SLOT(setUpdatesChecked(bool)));
+            }
 
             // Signal to update toolbar on iconsonly checkbox clicked.
             connect(optionsModel, SIGNAL(updateIconsOnlyToolbar(bool)), this, SLOT(updateIconsOnlyToolbar(bool)));
@@ -1904,8 +1909,8 @@ void EvrmoreGUI::onCurrencyChange(int newIndex)
 {
     qDebug() << "EvrmoreGUI::onPriceUnitChange: " + QString::number(newIndex);
 
-    if(newIndex < 0 || newIndex >= CurrencyUnits::count()){
-        return;
+    if(newIndex < 0 || newIndex >= CurrencyUnits::count() || !comboEvrUnit){
+        return; // without a wallet there is no price
     }
 
     this->unitChanged = true;
@@ -1916,9 +1921,34 @@ void EvrmoreGUI::onCurrencyChange(int newIndex)
     this->getPriceInfo();
 }
 
+void EvrmoreGUI::setPriceShown(bool fShown)
+{
+    labelCurrentMarket->setVisible(fShown);
+    labelCurrentPrice->setVisible(fShown);
+    comboEvrUnit->setVisible(fShown);
+    if (fShown) {
+        pricingTimer->start(10000);
+        getPriceInfo();
+    } else {
+        pricingTimer->stop();
+        labelCurrentPrice->clear();
+    }
+}
+
+void EvrmoreGUI::setUpdatesChecked(bool fChecked)
+{
+    if (fChecked)
+        getLatestVersion();
+    else
+        labelVersionUpdate->hide();
+}
+
 void EvrmoreGUI::getPriceInfo()
 {
-    request->setUrl(QUrl(QString("https://evrmorecoin.org/price-%1.html").arg(this->currentPriceDisplay->Ticker)));
+    // The timer is stopped while the price isn't wanted
+    if (!pricingTimer->isActive())
+        return;
+    request->setUrl(QUrl(QString("https://" PRICE_HOST "/price-%1.html").arg(this->currentPriceDisplay->Ticker)));
     networkManager->get(*request);
 }
 
@@ -1932,6 +1962,6 @@ void EvrmoreGUI::mnemonic()
 
 void EvrmoreGUI::getLatestVersion()
 {
-    versionRequest->setUrl(QUrl("https://api.github.com/repos/EvrmoreOrg/Evrmore/releases"));
+    versionRequest->setUrl(QUrl("https://" RELEASE_HOST "/repos/EvrmoreOrg/Evrmore/releases"));
     networkVersionManager->get(*versionRequest);
 }
