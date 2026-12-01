@@ -401,11 +401,11 @@ void EvrmoreGUI::createActions()
     messagingAction->setFont(font);
     tabGroup->addAction(messagingAction);
 
-    votingAction = new QAction(platformStyle->SingleColorIcon(":/icons/edit"), tr("&Voting"), this);
-    votingAction->setStatusTip(tr("Coming Soon"));
+    votingAction = new QAction(platformStyle->SingleColorIconOnOff(":/icons/voting_selected", ":/icons/voting"), tr("&Voting"), this);
+    votingAction->setStatusTip(tr("Proposals to the holders of assets, and voting on them"));
     votingAction->setToolTip(votingAction->statusTip());
     votingAction->setCheckable(true);
-    // votingAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_V));
+    votingAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_0));
     votingAction->setFont(font);
     tabGroup->addAction(votingAction);
 
@@ -444,7 +444,8 @@ void EvrmoreGUI::createActions()
     connect(restrictedAssetAction, SIGNAL(triggered()), this, SLOT(gotoRestrictedAssetsPage()));
     connect(messagingAction, SIGNAL(triggered()), this, SLOT(showNormalIfMinimized()));
     connect(messagingAction, SIGNAL(triggered()), this, SLOT(gotoMessagingPage()));
-    // TODO add voting actions to go to voting page when clicked
+    connect(votingAction, SIGNAL(triggered()), this, SLOT(showNormalIfMinimized()));
+    connect(votingAction, SIGNAL(triggered()), this, SLOT(gotoVotingPage()));
 #endif // ENABLE_WALLET
 
     quitAction = new QAction(platformStyle->TextColorIcon(":/icons/quit"), tr("E&xit"), this);
@@ -631,7 +632,7 @@ void EvrmoreGUI::createToolBars()
         m_toolbar->addAction(manageAssetAction);
         m_toolbar->addAction(restrictedAssetAction);
         m_toolbar->addAction(messagingAction);
-//        m_toolbar->addAction(votingAction);
+        m_toolbar->addAction(votingAction);
 
         QString openSansFontString = "font: normal 22pt \"Open Sans\";";
         QString normalString = "font: normal 22pt \"Arial\";";
@@ -1049,7 +1050,7 @@ void EvrmoreGUI::setWalletActionsEnabled(bool enabled)
     createAssetAction->setEnabled(false);
     manageAssetAction->setEnabled(false);
     messagingAction->setEnabled(enabled); // the page tells whether messaging can be used
-    votingAction->setEnabled(false);
+    votingAction->setEnabled(enabled); // the page tells whether voting can be used
     restrictedAssetAction->setEnabled(false);
     /** RVN END */
 }
@@ -1231,6 +1232,12 @@ void EvrmoreGUI::gotoMessagingPage()
 {
     messagingAction->setChecked(true);
     if (walletFrame) walletFrame->gotoMessagingPage();
+}
+
+void EvrmoreGUI::gotoVotingPage()
+{
+    votingAction->setChecked(true);
+    if (walletFrame) walletFrame->gotoVotingPage();
 }
 /** RVN END */
 #endif // ENABLE_WALLET

@@ -11,6 +11,7 @@
 #include "evrmoregui.h"
 #include "clientmodel.h"
 #include "coremessagingbackend.h"
+#include "corevotingbackend.h"
 #include "guiutil.h"
 #include "messagingpage.h"
 #include "optionsmodel.h"
@@ -22,6 +23,7 @@
 #include "transactiontablemodel.h"
 #include "assettablemodel.h"
 #include "transactionview.h"
+#include "votingpage.h"
 #include "walletmodel.h"
 #include "assetsdialog.h"
 #include "createassetdialog.h"
@@ -73,6 +75,9 @@ WalletView::WalletView(const PlatformStyle *_platformStyle, QWidget *parent):
     messagingBackend = new CoreMessagingBackend(this);
     messagingPage = new MessagingPage(platformStyle);
     messagingPage->setBackend(messagingBackend);
+    votingBackend = new CoreVotingBackend(this);
+    votingPage = new VotingPage(platformStyle);
+    votingPage->setBackend(votingBackend);
 
     usedSendingAddressesPage = new AddressBookPage(platformStyle, AddressBookPage::ForEditing, AddressBookPage::SendingTab, this);
     usedReceivingAddressesPage = new AddressBookPage(platformStyle, AddressBookPage::ForEditing, AddressBookPage::ReceivingTab, this);
@@ -88,6 +93,7 @@ WalletView::WalletView(const PlatformStyle *_platformStyle, QWidget *parent):
     addWidget(manageAssetsPage);
     addWidget(restrictedAssetsPage);
     addWidget(messagingPage);
+    addWidget(votingPage);
     /** RVN END */
 
     // Clicking on a transaction on the overview pre-selects the transaction on the transaction history page
@@ -111,6 +117,7 @@ WalletView::WalletView(const PlatformStyle *_platformStyle, QWidget *parent):
     connect(manageAssetsPage, SIGNAL(message(QString,QString,unsigned int)), this, SIGNAL(message(QString,QString,unsigned int)));
     connect(restrictedAssetsPage, SIGNAL(message(QString,QString,unsigned int)), this, SIGNAL(message(QString,QString,unsigned int)));
     connect(messagingPage, SIGNAL(message(QString,QString,unsigned int)), this, SIGNAL(message(QString,QString,unsigned int)));
+    connect(votingPage, SIGNAL(message(QString,QString,unsigned int)), this, SIGNAL(message(QString,QString,unsigned int)));
     connect(messagingPage, SIGNAL(unreadCountChanged(int)), this, SIGNAL(unreadMessagesChanged(int)));
     connect(overviewPage, SIGNAL(assetSendClicked(QModelIndex)), assetsPage, SLOT(focusAsset(QModelIndex)));
     connect(overviewPage, SIGNAL(assetIssueSubClicked(QModelIndex)), createAssetsPage, SLOT(focusSubAsset(QModelIndex)));
@@ -170,6 +177,7 @@ void WalletView::setClientModel(ClientModel *_clientModel)
     overviewPage->setClientModel(_clientModel);
     sendCoinsPage->setClientModel(_clientModel);
     messagingBackend->setClientModel(_clientModel);
+    votingBackend->setClientModel(_clientModel);
 }
 
 void WalletView::setWalletModel(WalletModel *_walletModel)
@@ -190,6 +198,7 @@ void WalletView::setWalletModel(WalletModel *_walletModel)
     manageAssetsPage->setModel(_walletModel);
     restrictedAssetsPage->setModel(_walletModel);
     messagingBackend->setWalletModel(_walletModel);
+    votingBackend->setWalletModel(_walletModel);
 
     if (_walletModel)
     {
@@ -470,5 +479,10 @@ void WalletView::gotoRestrictedAssetsPage()
 void WalletView::gotoMessagingPage()
 {
     setCurrentWidget(messagingPage);
+}
+
+void WalletView::gotoVotingPage()
+{
+    setCurrentWidget(votingPage);
 }
 /** RVN END */

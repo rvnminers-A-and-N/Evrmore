@@ -27,6 +27,8 @@ class ReissueAssetDialog;
 class RestrictedAssetsDialog;
 class CoreMessagingBackend;
 class MessagingPage;
+class CoreVotingBackend;
+class VotingPage;
 
 QT_BEGIN_NAMESPACE
 class QModelIndex;
@@ -86,6 +88,8 @@ private:
     RestrictedAssetsDialog *restrictedAssetsPage;
     CoreMessagingBackend *messagingBackend;
     MessagingPage *messagingPage;
+    CoreVotingBackend *votingBackend;
+    VotingPage *votingPage;
     /** RVN END */
 
 public Q_SLOTS:
@@ -145,6 +149,9 @@ public Q_SLOTS:
 
     /** Switch to the messages and channels page */
     void gotoMessagingPage();
+
+    /** Switch to the page of asset holder votes */
+    void gotoVotingPage();
 
     /** RVN END */
 
