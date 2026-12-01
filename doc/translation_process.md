@@ -9,7 +9,7 @@ This can easily be automated in the future.
 
 Multiple language support is critical in assisting Evrmore's global adoption, and growth. One of Evrmore's greatest strengths is cross-border money transfers, any help making that easier is greatly appreciated.
 
-See the [Transifex Evrmore project](https://www.transifex.com/evrmore) to assist in translations. You can also join the #translations in [Evrmore Discord](https://discord.gg/jn6uhur).
+See the [Transifex Evrmore project](https://www.transifex.com/evrmore) to assist in translations. You can also join the #translations in [Evrmore Discord](https://discord.gg/4csauGuvw3).
 
 ### Writing code with translations
 We use automated scripts to help extract translations in both Qt, and non-Qt source files. It is rarely necessary to manually edit the files in `src/qt/locale/`. The translation source files must adhere to the following format:
@@ -104,6 +104,6 @@ To create a new language template, you will need to edit the languages manifest 
 This process can be automated by a [script](https://github.com/fdoving/evrmore-maintainer-tools/blob/master/update-translations.py) in [evrmore-maintainer-tools](https://github.com/fdoving/evrmore-maintainer-tools/).
 
 ### Questions and general assistance
-The Evrmore translation maintainers include *fdov and pocal*. You can find them, and others, in #translations in [Evrmore Discord](https://discord.gg/jn6uhur).
+The Evrmore translation maintainers include *fdov and pocal*. You can find them, and others, in #translations in [Evrmore Discord](https://discord.gg/4csauGuvw3).
 
 Announcements will be posten in Discord and on the transifex.com [announcements page](https://www.transifex.com/evrmore/qt-translation/announcements/).

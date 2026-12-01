@@ -2,7 +2,7 @@
 
 This issue tracker is only for technical issues related to Evrmore.
 
-General Evrmore questions and/or support requests and are best directed to the [Evrmore Discord](https://discord.gg/K8cA4VA3).
+General Evrmore questions and/or support requests and are best directed to the [Evrmore Discord](https://discord.gg/4csauGuvw3).
 
 For reporting security issues, please direct message one of the core developers in discord.
 

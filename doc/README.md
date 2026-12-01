@@ -101,7 +101,7 @@ To resolve, you will need to copy libboost_system.dylib to libboost_system-mt.dy
 
 - See the documentation at the [Evrmore Wiki](https://evrmore.wiki/wiki/Evrmore_Wiki)
 for help and more information.
-- Ask for help on [Discord](https://discord.gg/DUkcBst), [Telegram](https://t.me/EvrmoreDev) or [Reddit](https://www.reddit.com/r/Evrmore/).
+- Ask for help on [Discord](https://discord.gg/4csauGuvw3), [Telegram](https://t.me/EvrmoreDev) or [Reddit](https://www.reddit.com/r/Evrmore/).
 
 Building from source
 ---------------------
@@ -132,7 +132,7 @@ Evrmore repo's [root README](https://github.com/EvrmoreOrg/Evrmore/blob/master/R
 - [Benchmarking](https://github.com/EvrmoreOrg/Evrmore/blob/master/doc/benchmarking.md)
 
 ### Resources
-- Discuss on chat [Discord](https://discord.gg/jn6uhur), [Telegram](https://t.me/EvrmoreDev) or [Reddit](https://www.reddit.com/r/Evrmore/).
+- Discuss on chat [Discord](https://discord.gg/4csauGuvw3), [Telegram](https://t.me/EvrmoreDev) or [Reddit](https://www.reddit.com/r/Evrmore/).
 - Find out more on the [Evrmore Wiki](https://evrmore.wiki/wiki/Evrmore_Wiki)
 - Visit the project home [Evrmorecoin.org](https://evrmorecoin.org)
 
