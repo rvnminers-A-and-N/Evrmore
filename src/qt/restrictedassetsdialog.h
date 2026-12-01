@@ -54,6 +54,9 @@ public Q_SLOTS:
 
 
 private:
+    /** Add a form to the tabs below the lists */
+    void addFormTab(QWidget *form, const QString &title);
+
     Ui::RestrictedAssetsDialog *ui;
     ClientModel *clientModel;
     WalletModel *model;
