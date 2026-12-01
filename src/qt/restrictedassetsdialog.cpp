@@ -309,7 +309,7 @@ void RestrictedAssetsDialog::freezeAddressClicked()
     if(nRequiredFee > 0)
     {
         // append fee string if a fee is required
-        questionString.append("<hr /><span style='color:#e82121;'>");
+        questionString.append(QString("<hr /><span style='color:%1;'>").arg(COLOR_NEGATIVE.name()));
         questionString.append(EvrmoreUnits::formatHtmlWithUnit(model->getOptionsModel()->getDisplayUnit(), nRequiredFee));
         questionString.append("</span> ");
         questionString.append(tr("added as transaction fee"));
@@ -428,7 +428,7 @@ void RestrictedAssetsDialog::assignQualifierClicked()
     if(nRequiredFee > 0)
     {
         // append fee string if a fee is required
-        questionString.append("<hr /><span style='color:#e82121;'>");
+        questionString.append(QString("<hr /><span style='color:%1;'>").arg(COLOR_NEGATIVE.name()));
         questionString.append(EvrmoreUnits::formatHtmlWithUnit(model->getOptionsModel()->getDisplayUnit(), nRequiredFee));
         questionString.append("</span> ");
         questionString.append(tr("added as transaction fee"));

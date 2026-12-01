@@ -12,6 +12,7 @@
 #include "intro.h"
 #include "ui_intro.h"
 
+#include "guiconstants.h"
 #include "guiutil.h"
 
 #include "util.h"
@@ -247,7 +248,7 @@ void Intro::setStatus(int status, const QString &message, quint64 bytesAvailable
         break;
     case FreespaceChecker::ST_ERROR:
         ui->errorMessage->setText(tr("Error") + ": " + message);
-        ui->errorMessage->setStyleSheet("QLabel { color: #800000 }");
+        ui->errorMessage->setStyleSheet(QString("QLabel { color: %1 }").arg(COLOR_WARNING.name()));
         break;
     }
     /* Indicate number of bytes available */
@@ -259,7 +260,7 @@ void Intro::setStatus(int status, const QString &message, quint64 bytesAvailable
         if(bytesAvailable < requiredSpace * GB_BYTES)
         {
             freeString += " " + tr("(of %n GB needed)", "", requiredSpace);
-            ui->freeSpace->setStyleSheet("QLabel { color: #800000 }");
+            ui->freeSpace->setStyleSheet(QString("QLabel { color: %1 }").arg(COLOR_WARNING.name()));
         } else {
             ui->freeSpace->setStyleSheet("");
         }

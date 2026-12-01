@@ -668,7 +668,7 @@ void EvrmoreGUI::createToolBars()
 
         m_toolbar->setStyleSheet(tbStyleSheet.arg(platformStyle->ToolBarNotSelectedTextColor().name(),
                                                 platformStyle->ToolBarSelectedTextColor().name(),
-                                                platformStyle->DarkOrangeColor().name(), stringToUse));
+                                                platformStyle->ToolBarHoverTextColor().name(), stringToUse));
 
         m_toolbar->setOrientation(Qt::Vertical);
         m_toolbar->setIconSize(QSize(40, 40));
@@ -741,7 +741,8 @@ void EvrmoreGUI::createToolBars()
         comboEvrUnit->setStyleSheet(STRING_LABEL_COLOR);
         comboEvrUnit->setFont(currentMarketFont);
 
-        labelVersionUpdate->setText("<a href=\"https://github.com/EvrmoreOrg/Evrmore/releases\">New Wallet Version Available</a>");
+        // A link has its own colour, not the one of the label
+        labelVersionUpdate->setText("<a style=\"color: " + COLOR_LABELS.name() + "\" href=\"https://github.com/EvrmoreOrg/Evrmore/releases\">New Wallet Version Available</a>");
         labelVersionUpdate->setTextFormat(Qt::RichText);
         labelVersionUpdate->setTextInteractionFlags(Qt::TextBrowserInteraction);
         labelVersionUpdate->setOpenExternalLinks(true);
@@ -810,9 +811,9 @@ void EvrmoreGUI::createToolBars()
                                 current = 0.00000000;
                             } else {
                                 if (next < current && !this->unitChanged)
-                                    labelCurrentPrice->setStyleSheet(currentPriceStyleSheet.arg("red"));
+                                    labelCurrentPrice->setStyleSheet(currentPriceStyleSheet.arg(COLOR_NEGATIVE.name()));
                                 else if (next > current && !this->unitChanged)
-                                    labelCurrentPrice->setStyleSheet(currentPriceStyleSheet.arg("green"));
+                                    labelCurrentPrice->setStyleSheet(currentPriceStyleSheet.arg(COLOR_POSITIVE.name()));
                                 else
                                     labelCurrentPrice->setStyleSheet(currentPriceStyleSheet.arg(COLOR_LABELS.name()));
                             }
@@ -1835,7 +1836,7 @@ UnitDisplayStatusBarControl::UnitDisplayStatusBarControl(const PlatformStyle *pl
     }
     setMinimumSize(max_width, 0);
     setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    setStyleSheet(QString("QLabel { color : %1; }").arg(platformStyle->DarkOrangeColor().name()));
+    setStyleSheet(QString("QLabel { color : %1; }").arg(COLOR_UNIT.name()));
 }
 
 /** So that it responds to button clicks */
@@ -1854,7 +1855,7 @@ void UnitDisplayStatusBarControl::createContextMenu(const PlatformStyle *platfor
         menuAction->setData(QVariant(u));
         menu->addAction(menuAction);
     }
-    menu->setStyleSheet(QString("QMenu::item{ color: %1; } QMenu::item:selected{ color: %2;}").arg(platformStyle->DarkOrangeColor().name(), platformStyle->TextColor().name()));
+    menu->setStyleSheet(QString("QMenu::item{ color: %1; } QMenu::item:selected{ color: %2;}").arg(COLOR_UNIT.name(), darkModeEnabled ? platformStyle->TextColor().name() : "palette(highlighted-text)"));
     connect(menu,SIGNAL(triggered(QAction*)),this,SLOT(onMenuSelection(QAction*)));
 }
 

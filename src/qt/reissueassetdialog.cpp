@@ -122,7 +122,7 @@ ReissueAssetDialog::ReissueAssetDialog(const PlatformStyle *_platformStyle, QWid
     ui->checkBoxMinimumFee->setChecked(settings.value("fPayOnlyMinFee").toBool());
     minimizeFeeSection(settings.value("fFeeSectionMinimized").toBool());
 
-    formatGreen = "%1%2 <font color=green><b>%3</b></font>";
+    formatGreen = "%1%2 <font color=" + COLOR_POSITIVE.name() + "><b>%3</b></font>";
     formatBlack = "%1%2 <font color=black><b>%3</b></font>";
     if (darkModeEnabled)
         formatBlack = "%1%2 <font color=white><b>%3</b></font>";
@@ -307,6 +307,7 @@ void ReissueAssetDialog::setUpValues()
 
 void ReissueAssetDialog::setupCoinControlFrame(const PlatformStyle *platformStyle)
 {
+    ui->labelCoinControlInsuffFunds->setStyleSheet(QString("color: %1; font-weight: bold;").arg(COLOR_NEGATIVE.name()));
     /** Update the assetcontrol frame */
     ui->frameCoinControl->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
     ui->widgetCoinControl->setStyleSheet(".QWidget {background-color: transparent;}");
@@ -477,14 +478,14 @@ void ReissueAssetDialog::toggleIPFSText()
 
 void ReissueAssetDialog::showMessage(QString string)
 {
-    ui->messageLabel->setStyleSheet("color: red");
+    ui->messageLabel->setStyleSheet(QString("color: %1").arg(COLOR_NEGATIVE.name()));
     ui->messageLabel->setText(string);
     ui->messageLabel->show();
 }
 
 void ReissueAssetDialog::showValidMessage(QString string)
 {
-    ui->messageLabel->setStyleSheet("color: green");
+    ui->messageLabel->setStyleSheet(QString("color: %1").arg(COLOR_POSITIVE.name()));
     ui->messageLabel->setText(string);
     ui->messageLabel->show();
 }
@@ -1007,7 +1008,7 @@ void ReissueAssetDialog::onReissueAssetClicked()
     if(nFeeRequired > 0)
     {
         // append fee string if a fee is required
-        questionString.append("<hr /><span style='color:#e82121;'>");
+        questionString.append(QString("<hr /><span style='color:%1;'>").arg(COLOR_NEGATIVE.name()));
         questionString.append(EvrmoreUnits::formatHtmlWithUnit(model->getOptionsModel()->getDisplayUnit(), nFeeRequired));
         questionString.append("</span> ");
         questionString.append(tr("added as transaction fee"));
