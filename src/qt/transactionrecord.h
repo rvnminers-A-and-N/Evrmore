@@ -10,6 +10,9 @@
 #include <QList>
 #include <QString>
 
+#include <string>
+#include <vector>
+
 class CWallet;
 class CWalletTx;
 
@@ -82,7 +85,8 @@ public:
         TransferTo,
         TransferFrom,
         Swap,
-        SwapExecute
+        SwapExecute,
+        AssetFee        //!< the coins that an asset transaction cost, when none were sent to anyone else
     };
 
     /** Number of confirmation recommended for accepting a transaction */
@@ -122,6 +126,8 @@ public:
     CAmount debit;
     CAmount credit;
     std::string assetName;
+    /** Where it came from, for what was received */
+    std::string fromAddress;
     uint8_t units;
     /**@}*/
 
@@ -133,6 +139,12 @@ public:
 
     /** Whether the transaction was sent/received with a watch-only address */
     bool involvesWatchAddress;
+
+    /** Whether this part is about an asset, not about coins or a swap */
+    bool isAsset() const;
+
+    /** The addresses that the inputs of a transaction spend, as far as they can be told. fUnknown: some can't. */
+    static std::vector<std::string> sourceAddresses(const CWallet *wallet, const CWalletTx &wtx, bool &fUnknown);
 
     /** Return the unique identifier for this transaction (part) */
     QString getTxID() const;
