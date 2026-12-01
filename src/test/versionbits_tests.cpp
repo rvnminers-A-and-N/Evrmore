@@ -284,7 +284,14 @@ BOOST_FIXTURE_TEST_SUITE(versionbits_tests, TestingSetup)
         // Check that ComputeBlockVersion will set the appropriate bit correctly
         // on mainnet.
         const auto chainParams = CreateChainParams(CBaseChainParams::MAIN);
-        const Consensus::Params &mainnetParams = chainParams->GetConsensus();
+        Consensus::Params mainnetParams = chainParams->GetConsensus();
+
+        // Assets are active from the genesis block on Evrmore, so block versions always start with
+        // VERSIONBITS_TOP_BITS_ASSETS, which contains TESTDUMMY's bit 28. Move TESTDUMMY to a bit that is free.
+        BOOST_CHECK_EQUAL(VERSIONBITS_TOP_BITS_ASSETS & (1 << 28), 1 << 28);
+        mainnetParams.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 27;
+        for (int i = 0; i < (int) Consensus::MAX_VERSION_BITS_DEPLOYMENTS; i++)
+            BOOST_CHECK(i == Consensus::DEPLOYMENT_TESTDUMMY || mainnetParams.vDeployments[i].bit != 27);
 
         // Use the TESTDUMMY deployment for testing purposes.
         int64_t bit = mainnetParams.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit;
@@ -312,7 +319,7 @@ BOOST_FIXTURE_TEST_SUITE(versionbits_tests, TestingSetup)
         {
             lastBlock = firstChain.Mine(2016 + i, nTime, VERSIONBITS_LAST_OLD_BLOCK_VERSION).Tip();
             // This works because VERSIONBITS_LAST_OLD_BLOCK_VERSION happens
-            // to be 4, and the bit we're testing happens to be bit 28.
+            // to be 5, and the bit we're testing happens to be bit 27.
             BOOST_CHECK_EQUAL(ComputeBlockVersion(lastBlock, mainnetParams) & (1 << bit), 0);
         }
         // Now mine 5 more blocks at the start time -- MTP should not have passed yet, so
