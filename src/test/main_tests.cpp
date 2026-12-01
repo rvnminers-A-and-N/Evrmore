@@ -27,6 +27,8 @@ BOOST_FIXTURE_TEST_SUITE(main_tests, TestingSetup)
             CAmount nSubsidy = GetBlockSubsidy(nHeight, consensusParams);
             BOOST_CHECK(nSubsidy <= nInitialSubsidy);
             BOOST_CHECK_EQUAL(nSubsidy, nPreviousSubsidy / 2);
+            // the last block before the next reduction
+            BOOST_CHECK_EQUAL(GetBlockSubsidy(nHeight + consensusParams.rewardReductionInterval - 1, consensusParams), nSubsidy);
             nPreviousSubsidy = nSubsidy;
         }
         BOOST_CHECK_EQUAL(GetBlockSubsidy(maxHalvings * consensusParams.rewardReductionInterval, consensusParams), 0);
