@@ -8,13 +8,13 @@
 
 #include "primitives/transaction.h"
 
-#include <string_view>
 #include <vector>
 
 struct AirdropAddressItem {
-    // A string_view keeps the 50,000-entry tables in airdropitems.h constant-initialised. With std::string,
-    // GCC 13 builds one huge dynamic initialiser and needs over an hour and about 100 GB of RAM to compile it.
-    std::string_view hashaddr;
+    // A plain array: the 50,000-entry tables in airdropitems.h need no code to initialise and no relocations, and
+    // the compiler rejects a string that is too long. With std::string, GCC 13 builds one huge dynamic initialiser
+    // and needs over an hour and about 100 GB of RAM to compile it.
+    char hashaddr[41];
     CAmount amount;
 };
 

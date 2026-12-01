@@ -9,13 +9,14 @@
 
 #include <assert.h>
 #include <iterator>
+#include <string.h>
 
 static std::vector<unsigned char> ParseAirdropHash(const AirdropAddressItem& item)
 {
     // sanity checks
-    assert(item.hashaddr.length() == 40);
+    assert(strlen(item.hashaddr) == 40);
     assert(item.amount > 0);
-    return ParseHex(std::string(item.hashaddr));
+    return ParseHex(item.hashaddr);
 }
 
 static std::vector<AirdropScriptItem> BuildAirdrop()
