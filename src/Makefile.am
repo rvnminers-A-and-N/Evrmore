@@ -491,21 +491,34 @@ evrmore_tx_SOURCES = evrmore-tx.cpp
 evrmore_tx_CPPFLAGS = $(AM_CPPFLAGS) $(EVRMORE_INCLUDES)
 evrmore_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 evrmore_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS)
+evrmore_tx_LIBTOOLFLAGS = --preserve-dup-deps
 
 if TARGET_WINDOWS
 evrmore_tx_SOURCES += evrmore-tx-res.rc
 endif
 
+# The common library needs the asset code of the server library, which needs everything evrmored does,
+# the wallet included. They depend on each other, so they are listed more than once.
 evrmore_tx_LDADD = \
-  $(LIBUNIVALUE) \
   $(LIBEVRMORE_COMMON) \
   $(LIBEVRMORE_SERVER) \
+  $(LIBEVRMORE_WALLET) \
+  $(LIBEVRMORE_SERVER) \
+  $(LIBEVRMORE_COMMON) \
+  $(LIBEVRMORE_WALLET) \
+  $(LIBEVRMORE_SERVER) \
+  $(LIBEVRMORE_COMMON) \
+  $(LIBUNIVALUE) \
   $(LIBEVRMORE_UTIL) \
+  $(LIBEVRMORE_ZMQ) \
   $(LIBEVRMORE_CONSENSUS) \
   $(LIBEVRMORE_CRYPTO) \
+  $(LIBLEVELDB) \
+  $(LIBLEVELDB_SSE42) \
+  $(LIBMEMENV) \
   $(LIBSECP256K1)
 
-evrmore_tx_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS)
+evrmore_tx_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
 #
 
 # evrmoreconsensus library #
