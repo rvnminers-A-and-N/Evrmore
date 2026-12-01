@@ -153,6 +153,7 @@ EVRMORE_CORE_H = \
   rpc/safemode.h \
   rpc/server.h \
   rpc/register.h \
+  rpc/voting.h \
   scheduler.h \
   script/sigcache.h \
   script/sign.h \
@@ -186,6 +187,7 @@ EVRMORE_CORE_H = \
   wallet/fees.h \
   wallet/init.h \
   wallet/rpcwallet.h \
+  wallet/voting.h \
   wallet/wallet.h \
   wallet/walletdb.h \
   wallet/bip39.h \
@@ -286,6 +288,7 @@ libevrmore_wallet_a_SOURCES = \
   wallet/rpcdump.cpp \
   wallet/rpcwallet.cpp \
   wallet/wallet.cpp \
+  wallet/voting.cpp \
   wallet/walletdb.cpp \
   wallet/bip39.cpp \
   $(EVRMORE_CORE_H)
