@@ -126,15 +126,25 @@ class BlockchainTest(EvrmoreTestFramework):
         node = self.nodes[0]
         res = node.gettxoutsetinfo()
 
-        assert_equal(res['total_amount'], Decimal('872500.00000000'))
-        assert_equal(res['transactions'], 200)
+        # Unlike Ravencoin's, Evrmore's genesis coinbase is spendable: it pays the airdrop. Its outputs are the unspent
+        # ones of height 0; each has a bogosize of 50 plus the size of its script
+        genesis = node.getblock(node.getblockhash(0), 2)['tx'][0]
+        genesis_amount = sum(out['value'] for out in genesis['vout'])
+        genesis_txouts = len(genesis['vout'])
+        genesis_bogosize = sum(50 + len(out['scriptPubKey']['hex']) // 2 for out in genesis['vout'])
+        assert genesis_txouts > 50000
+
+        # 149 blocks with a subsidy of 2778 EVR and, from height 150 (the regtest halving), 51 with 1389 EVR,
+        # each with one pay-to-pubkey output (35 byte script)
+        assert_equal(res['total_amount'], genesis_amount + 149 * 2778 + 51 * 1389)
+        assert_equal(res['transactions'], 1 + 200)
         assert_equal(res['height'], 200)
-        assert_equal(res['txouts'], 200)
-        assert_equal(res['bogosize'], 17000),
+        assert_equal(res['txouts'], genesis_txouts + 200)
+        assert_equal(res['bogosize'], genesis_bogosize + 200 * 85)
         assert_equal(res['bestblock'], node.getblockhash(200))
         size = res['disk_size']
-        assert size > 6400
-        assert size < 64000
+        assert size > 32 * res['txouts']
+        assert size < 320 * res['txouts']
         assert_equal(len(res['bestblock']), 64)
         assert_equal(len(res['hash_serialized_2']), 64)
 
@@ -143,11 +153,11 @@ class BlockchainTest(EvrmoreTestFramework):
         node.invalidateblock(b1hash)
 
         res2 = node.gettxoutsetinfo()
-        assert_equal(res2['transactions'], 0)
-        assert_equal(res2['total_amount'], Decimal('0'))
+        assert_equal(res2['transactions'], 1)
+        assert_equal(res2['total_amount'], genesis_amount)
         assert_equal(res2['height'], 0)
-        assert_equal(res2['txouts'], 0)
-        assert_equal(res2['bogosize'], 0),
+        assert_equal(res2['txouts'], genesis_txouts)
+        assert_equal(res2['bogosize'], genesis_bogosize)
         assert_equal(res2['bestblock'], node.getblockhash(0))
         assert_equal(len(res2['hash_serialized_2']), 64)
 
