@@ -1635,8 +1635,11 @@ UniValue decodescript(const JSONRPCRequest& request)
         CReissueAsset reissue;
         std::string address;
 
-        if (!ReissueAssetFromScript(script, reissue, address))
+        if (!ReissueAssetFromScript(script, reissue, address, true))
             throw JSONRPCError(RPC_DESERIALIZATION_ERROR, "Failed to deserialize the reissue asset script");
+
+        if (reissue.nVersion == 2) // every field is in "asset"
+            return r;
 
         r.push_back(Pair("asset_name", reissue.strName));
         r.push_back(Pair("amount", ValueFromAmount(reissue.nAmount)));
@@ -1655,7 +1658,9 @@ UniValue decodescript(const JSONRPCRequest& request)
         std::string ownerAsset;
         std::string address;
 
-        if(AssetFromScript(script, asset, address)) {
+        if (AssetFromScript(script, asset, address, true) && asset.nIssueVersion == 2) {
+            // every field is in "asset"
+        } else if (AssetFromScript(script, asset, address)) {
             r.push_back(Pair("asset_name", asset.strName));
             r.push_back(Pair("amount", ValueFromAmount(asset.nAmount)));
             r.push_back(Pair("units", asset.units));
