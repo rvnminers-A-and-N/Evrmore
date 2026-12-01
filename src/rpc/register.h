@@ -21,6 +21,8 @@ void RegisterMiscRPCCommands(CRPCTable &tableRPC);
 void RegisterMiningRPCCommands(CRPCTable &tableRPC);
 /** Register raw transaction RPC commands */
 void RegisterRawTransactionRPCCommands(CRPCTable &tableRPC);
+/** Register partially signed transaction RPC commands */
+void RegisterPSBTRPCCommands(CRPCTable &tableRPC);
 /** Register asset RPC commands */
 void RegisterAssetRPCCommands(CRPCTable &tableRPC);
 /** Register message RPC commands */
@@ -35,6 +37,7 @@ static inline void RegisterAllCoreRPCCommands(CRPCTable &t)
     RegisterMiscRPCCommands(t);
     RegisterMiningRPCCommands(t);
     RegisterRawTransactionRPCCommands(t);
+    RegisterPSBTRPCCommands(t);
     RegisterAssetRPCCommands(t);
     RegisterMessageRPCCommands(t);
     RegisterRewardsRPCCommands(t);
