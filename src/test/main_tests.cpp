@@ -17,25 +17,22 @@ BOOST_FIXTURE_TEST_SUITE(main_tests, TestingSetup)
     static void TestBlockSubsidyHalvings(const Consensus::Params &consensusParams)
     {
         int maxHalvings = 64;
-        CAmount nInitialSubsidy = 5000 * COIN;
-
-        CAmount nPreviousSubsidy = nInitialSubsidy * 2; // for height == 0
-        BOOST_CHECK_EQUAL(nPreviousSubsidy, nInitialSubsidy * 2);
         for (int nHalvings = 0; nHalvings < maxHalvings; nHalvings++)
         {
-            int nHeight = nHalvings * consensusParams.nSubsidyHalvingInterval;
-            CAmount nSubsidy = GetBlockSubsidy(nHeight, consensusParams);
-            BOOST_CHECK(nSubsidy <= nInitialSubsidy);
-            BOOST_CHECK_EQUAL(nSubsidy, nPreviousSubsidy / 2);
-            nPreviousSubsidy = nSubsidy;
+            int nHeight = nHalvings * consensusParams.rewardReductionInterval;
+            CAmount nSubsidy = consensusParams.baseReward >> nHalvings;
+            BOOST_CHECK_EQUAL(GetBlockSubsidy(nHeight, consensusParams), nSubsidy);
+            // the last block before the next reduction
+            BOOST_CHECK_EQUAL(GetBlockSubsidy(nHeight + consensusParams.rewardReductionInterval - 1, consensusParams), nSubsidy);
         }
-        BOOST_CHECK_EQUAL(GetBlockSubsidy(maxHalvings * consensusParams.nSubsidyHalvingInterval, consensusParams), 0);
+        BOOST_CHECK_EQUAL(GetBlockSubsidy(maxHalvings * consensusParams.rewardReductionInterval, consensusParams), 0);
     }
 
-    static void TestBlockSubsidyHalvings(int nSubsidyHalvingInterval)
+    static void TestBlockSubsidyHalvings(int nRewardReductionInterval)
     {
         Consensus::Params consensusParams;
-        consensusParams.nSubsidyHalvingInterval = nSubsidyHalvingInterval;
+        consensusParams.baseReward = 2778 * COIN;
+        consensusParams.rewardReductionInterval = nRewardReductionInterval;
         TestBlockSubsidyHalvings(consensusParams);
     }
 
@@ -44,8 +41,9 @@ BOOST_FIXTURE_TEST_SUITE(main_tests, TestingSetup)
         BOOST_TEST_MESSAGE("Running Block Subsidy Test");
 
         const auto chainParams = CreateChainParams(CBaseChainParams::MAIN);
+        BOOST_CHECK_EQUAL(GetBlockSubsidy(0, chainParams->GetConsensus()), 2778 * COIN);
         TestBlockSubsidyHalvings(chainParams->GetConsensus()); // As in main
-        TestBlockSubsidyHalvings(240); // As in regtest
+        TestBlockSubsidyHalvings(150); // As in regtest
         TestBlockSubsidyHalvings(1000); // Just another interval
     }
 
@@ -58,11 +56,11 @@ BOOST_FIXTURE_TEST_SUITE(main_tests, TestingSetup)
         for (int nHeight = 0; nHeight < 14000000; nHeight += 1000)
         {
             CAmount nSubsidy = GetBlockSubsidy(nHeight, chainParams->GetConsensus());
-            BOOST_CHECK(nSubsidy <= 5000 * COIN);
+            BOOST_CHECK(nSubsidy <= 2778 * COIN);
             nSum += nSubsidy * 1000;
             BOOST_CHECK(MoneyRange(nSum));
         }
-        BOOST_CHECK_EQUAL(nSum, (int64_t)2078125000000000000ULL);
+        BOOST_CHECK_EQUAL(nSum, (int64_t)913466083593750000ULL);
     }
 
     bool ReturnFalse()
