@@ -16,7 +16,10 @@
 #include "compattests.h"
 
 #ifdef ENABLE_WALLET
+#include "assetdetailstests.h"
+#include "guitests.h"
 #include "messagingtests.h"
+#include "rewardstests.h"
 #include "paymentservertests.h"
 #include "wallettests.h"
 #endif
@@ -114,6 +117,18 @@ int main(int argc, char *argv[])
         fInvalid = true;
     }
 #ifdef ENABLE_WALLET
+    GuiTests test9;
+    if (QTest::qExec(&test9) != 0) {
+        fInvalid = true;
+    }
+    RewardsTests test7;
+    if (QTest::qExec(&test7) != 0) {
+        fInvalid = true;
+    }
+    AssetDetailsTests test8;
+    if (QTest::qExec(&test8) != 0) {
+        fInvalid = true;
+    }
     MessagingTests test6;
     if (QTest::qExec(&test6) != 0) {
         fInvalid = true;
