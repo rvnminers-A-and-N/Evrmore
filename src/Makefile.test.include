@@ -180,8 +180,10 @@ evrmore_test_clean : FORCE
 	rm -f $(CLEAN_EVRMORE_TEST) $(test_test_evrmore_OBJECTS) $(TEST_BINARY)
 
 check-local:
+if BUILD_EVRMORE_TX
 	@echo "Running test/util/evrmore-util-test.py..."
 	$(PYTHON) $(top_builddir)/test/util/evrmore-util-test.py
+endif
 	$(AM_V_at)$(MAKE) $(AM_MAKEFLAGS) -C secp256k1 check
 if EMBEDDED_UNIVALUE
 	$(AM_V_at)$(MAKE) $(AM_MAKEFLAGS) -C univalue check
