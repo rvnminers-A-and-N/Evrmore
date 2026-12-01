@@ -186,7 +186,7 @@ class DecodeScriptTest(EvrmoreTestFramework):
         assert_equal('new_asset', result['type'])
         assert_equal(1, len(result['addresses']))
         assert_equal('mkQgP9nSuRocxERXGnPaWr8NPTWtCM4uiN', result['addresses'][0])
-        assert_equal('2MvanKE2hxx2A5jcFZ5paHZHSb6VPZMEvGe', result['p2sh'])
+        assert_equal('2NF8YBX2MSapZaq41PcVFTDzHxeTMB6zFYQ', result['p2sh'])
         assert_equal('TESTASSET', result['asset_name'])
         assert_equal(100.0, result['amount'])
         assert_equal(8, result['units'])
