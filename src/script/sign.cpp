@@ -177,7 +177,7 @@ bool ProduceSignature(const BaseSignatureCreator& creator, const CScript& fromPu
 
     std::vector<valtype> result;
     txnouttype whichType;
-    txnouttype whichScriptType;
+    txnouttype whichScriptType = TX_NONSTANDARD; // Solver sets it for assets only
     bool solved = SignStep(creator, script, result, whichType, whichScriptType, SIGVERSION_BASE);
     bool P2SH = false;
     CScript subscript;
