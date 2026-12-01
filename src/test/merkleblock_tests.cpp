@@ -10,7 +10,8 @@
 #include <boost/test/unit_test.hpp>
 
 
-BOOST_FIXTURE_TEST_SUITE(merkleblock_tests, BasicTestingSetup)
+// The block of these tests is a Bitcoin block with an 80 byte header, which Evrmore reads on regtest
+BOOST_FIXTURE_TEST_SUITE(merkleblock_tests, RegTestingSetup)
 
 /**
  * Create a CMerkleBlock using a list of txids which will be found in the

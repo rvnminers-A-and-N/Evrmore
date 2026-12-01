@@ -62,6 +62,14 @@ struct BasicTestingSetup
 /** Testing setup that configures a complete environment.
  * Included are data directory, coins database, script check threads setup.
  */
+/** Basic testing setup for regtest. Block headers are the 80 byte SHA256 ones there;
+ * on main net and testnet they are the 120 byte EvrProgPow ones.
+ */
+struct RegTestingSetup : public BasicTestingSetup
+{
+    RegTestingSetup() : BasicTestingSetup(CBaseChainParams::REGTEST) {}
+};
+
 class CConnman;
 
 class PeerLogicValidation;
