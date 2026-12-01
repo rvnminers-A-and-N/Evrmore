@@ -28,6 +28,9 @@ void RegisterMessageRPCCommands(CRPCTable &tableRPC);
 /** Register rewards RPC commands */
 void RegisterRewardsRPCCommands(CRPCTable &tableRPC);
 
+/** Register voting RPC commands */
+void RegisterVotingRPCCommands(CRPCTable &tableRPC);
+
 static inline void RegisterAllCoreRPCCommands(CRPCTable &t)
 {
     RegisterBlockchainRPCCommands(t);
@@ -38,6 +41,7 @@ static inline void RegisterAllCoreRPCCommands(CRPCTable &t)
     RegisterAssetRPCCommands(t);
     RegisterMessageRPCCommands(t);
     RegisterRewardsRPCCommands(t);
+    RegisterVotingRPCCommands(t);
 }
 
 #endif
