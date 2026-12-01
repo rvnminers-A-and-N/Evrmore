@@ -47,7 +47,6 @@ struct BIP9Deployment {
  */
 struct Params {
     uint256 hashGenesisBlock;
-    int nSubsidyHalvingInterval; // EVR-TODO: eliminate this after adjusting the unit tests
     bool nBIP34Enabled;
     bool nBIP65Enabled;
     bool nBIP66Enabled;
