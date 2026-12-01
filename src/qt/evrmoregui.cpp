@@ -178,6 +178,7 @@ EvrmoreGUI::EvrmoreGUI(const PlatformStyle *_platformStyle, const NetworkStyle *
     labelCurrentPrice = new QLabel();
     headerWidget = new QWidget();
     labelPriceSource = new QLabel();
+    labelPriceStatus = new QLabel();
     priceFeed = new PriceFeed(std::unique_ptr<PriceSource>(new CoinGeckoSource), this);
     labelVersionUpdate = new QLabel();
     networkVersionManager = new QNetworkAccessManager();
@@ -772,6 +773,12 @@ void EvrmoreGUI::createToolBars()
         labelPriceSource->setTextInteractionFlags(Qt::TextBrowserInteraction);
         labelPriceSource->setOpenExternalLinks(true);
         priceLayout->addWidget(labelPriceSource, 0, Qt::AlignVCenter | Qt::AlignLeft);
+
+        labelPriceStatus->setFont(priceSourceFont);
+        labelPriceStatus->setContentsMargins(50,0,0,0);
+        labelPriceStatus->setStyleSheet(STRING_LABEL_COLOR);
+        labelPriceStatus->setTextFormat(Qt::PlainText);
+        priceLayout->addWidget(labelPriceStatus, 0, Qt::AlignVCenter | Qt::AlignLeft);
         priceLayout->addStretch();
         priceLayout->addWidget(labelVersionUpdate, 0 , Qt::AlignVCenter | Qt::AlignRight);
 
@@ -800,7 +807,10 @@ void EvrmoreGUI::createToolBars()
         // Signal change of displayed price units, must get new conversion ratio
         connect(comboEvrUnit, SIGNAL(activated(int)), this, SLOT(currencySelectionChanged(int)));
         connect(priceFeed, SIGNAL(pricesChanged(QMap<QString,double>)), this, SLOT(setPrices(QMap<QString,double>)));
+        connect(priceFeed, SIGNAL(statusChanged()), this, SLOT(updatePriceStatus()));
         setPrices(QMap<QString, double>());
+        updatePriceStatus();
+        setPriceKey(settings.value("strPriceKey").toString());
         setPriceShown(settings.value("fFetchPrice", false).toBool());
         /** RVN END */
 
@@ -970,6 +980,7 @@ void EvrmoreGUI::setClientModel(ClientModel *_clientModel)
             // The web sites that are asked
             if (walletFrame) {
                 connect(optionsModel, SIGNAL(fetchPriceChanged(bool)), this, SLOT(setPriceShown(bool)));
+                connect(optionsModel, SIGNAL(priceKeyChanged(QString)), this, SLOT(setPriceKey(QString)));
                 connect(optionsModel, SIGNAL(checkUpdatesChanged(bool)), this, SLOT(setUpdatesChecked(bool)));
             }
 
@@ -1939,10 +1950,22 @@ void EvrmoreGUI::setPrices(const QMap<QString, double>& _prices)
     labelCurrentPrice->setText(text);
 }
 
+void EvrmoreGUI::updatePriceStatus()
+{
+    labelPriceStatus->setText(priceFeed->statusText());
+    labelPriceStatus->setVisible(prices.isEmpty() && !labelPriceStatus->text().isEmpty());
+    updateHeader();
+}
+
+void EvrmoreGUI::setPriceKey(const QString& key)
+{
+    priceFeed->setKey(key);
+}
+
 void EvrmoreGUI::updateHeader()
 {
-    // Without a price and a new version the bar would be empty
-    headerWidget->setVisible(!prices.isEmpty() || !labelVersionUpdate->isHidden());
+    // Without a price, its status and a new version the bar would be empty
+    headerWidget->setVisible(!prices.isEmpty() || !labelPriceStatus->isHidden() || !labelVersionUpdate->isHidden());
 }
 
 void EvrmoreGUI::setUpdatesChecked(bool fChecked)

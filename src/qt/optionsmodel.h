@@ -55,6 +55,7 @@ public:
         DarkModeEnabled,        // bool
         FetchPrice,             // bool
         CheckUpdates,           // bool
+        PriceKey,               // QString
         OptionIDRowCount,
     };
 
@@ -83,6 +84,7 @@ public:
     bool getDarkModeEnabled() const { return fDarkModeEnabled; }
     bool getFetchPrice() const { return fFetchPrice; }
     bool getCheckUpdates() const { return fCheckUpdates; }
+    QString getPriceKey() const { return strPriceKey; }
     const QString& getOverriddenByCommandLine() { return strOverriddenByCommandLine; }
 
     /* Restart flag helper */
@@ -106,6 +108,7 @@ private:
     bool fDarkModeEnabled;
     bool fFetchPrice;
     bool fCheckUpdates;
+    QString strPriceKey;
     /** RVN END*/
     /* settings that were overridden by command-line */
     QString strOverriddenByCommandLine;
@@ -124,6 +127,7 @@ Q_SIGNALS:
     void updateIconsOnlyToolbar(bool);
     void fetchPriceChanged(bool);
     void checkUpdatesChanged(bool);
+    void priceKeyChanged(const QString& key);
 };
 
 #endif // EVRMORE_QT_OPTIONSMODEL_H
