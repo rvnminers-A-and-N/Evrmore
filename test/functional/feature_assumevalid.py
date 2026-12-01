@@ -19,15 +19,15 @@ transactions:
               output can be spent
     102:      a block containing a transaction spending the coinbase
               transaction output. The transaction has an invalid signature.
-    103-2202: bury the bad block with just over two weeks' worth of blocks
-              (2100 blocks)
+    103-20302: bury the bad block with just over two weeks' worth of blocks
+              (20200 blocks, the target spacing is one minute)
 
 Start three nodes:
 
-    - node0 has no -assumevalid parameter. Try to sync to block 2202. It will
+    - node0 has no -assumevalid parameter. Try to sync to block 20302. It will
       reject block 102 and only sync as far as block 101
     - node1 has -assumevalid set to the hash of block 102. Try to sync to
-      block 2202. node1 will sync all the way to block 2202.
+      block 20302. node1 will sync all the way to block 20302.
     - node2 has -assumevalid set to the hash of block 102. Try to sync to
       block 200. node2 will reject block 102 since it's assumed valid, but it
       isn't buried by at least two weeks' work.
@@ -149,10 +149,9 @@ class AssumeValidTest(EvrmoreTestFramework):
         self.block_time += 1
         height += 1
 
-        # Bury the assumed valid block 2100 deep
-        for i in range(2100):
+        # Bury the assumed valid block 20200 deep
+        for i in range(20200):
             block = create_block(self.tip, create_coinbase(height), self.block_time)
-            block.nVersion = 4
             block.solve()
             self.blocks.append(block)
             self.tip = block.sha256
@@ -174,9 +173,10 @@ class AssumeValidTest(EvrmoreTestFramework):
 
         # send header lists to all three nodes
         node0.send_header_for_blocks(self.blocks[0:2000])
-        node0.send_header_for_blocks(self.blocks[2000:])
-        node1.send_header_for_blocks(self.blocks[0:2000])
-        node1.send_header_for_blocks(self.blocks[2000:])
+        for i in range(2000, len(self.blocks), 2000):
+            node0.send_header_for_blocks(self.blocks[i:i + 2000])
+        for i in range(0, len(self.blocks), 2000):
+            node1.send_header_for_blocks(self.blocks[i:i + 2000])
         node2.send_header_for_blocks(self.blocks[0:200])
 
         # Send blocks to node0. Block 102 will be rejected.
@@ -184,11 +184,13 @@ class AssumeValidTest(EvrmoreTestFramework):
         self.assert_blockchain_height(self.nodes[0], 101)
 
         # Send all blocks to node1. All blocks will be accepted.
-        for i in range(2202):
+        for i in range(20302):
             node1.send_message(MsgBlock(self.blocks[i]))
-        # Syncing 2200 blocks can take a while on slow systems. Give it plenty of time to sync.
-        node1.sync_with_ping(120)
-        assert_equal(self.nodes[1].getblock(self.nodes[1].getbestblockhash())['height'], 2202)
+            # Syncing the blocks can take a while on slow systems. Give it plenty of time to sync.
+            if i % 1000 == 999:
+                node1.sync_with_ping(600)
+        node1.sync_with_ping(600)
+        assert_equal(self.nodes[1].getblock(self.nodes[1].getbestblockhash())['height'], 20302)
 
         # Send blocks to node2. Block 102 will be rejected.
         self.send_blocks_until_disconnected(node2)

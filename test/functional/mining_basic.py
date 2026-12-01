@@ -50,9 +50,10 @@ class MiningTest(EvrmoreTestFramework):
         tmpl = node.getblocktemplate()
         self.log.info("getblocktemplate: Test capability advertised")
         assert 'proposal' in tmpl['capabilities']
-        assert 'coinbasetxn' not in tmpl
+        # Evrmore puts the miner dev fund there, which regtest doesn't have by default
+        assert_equal(tmpl['coinbasetxn']['minerdevfund']['addresses'], [])
 
-        coinbase_tx = create_coinbase(height=int(tmpl["height"]) + 1)
+        coinbase_tx = create_coinbase(height=int(tmpl["height"]))  # BIP34 is enforced from the start
         # sequence numbers must not be max for nLockTime to have effect
         coinbase_tx.vin[0].nSequence = 2 ** 32 - 2
         coinbase_tx.rehash()
