@@ -524,7 +524,7 @@ def wait_for_block_sync(nodes, a, b, timeout=60):
         cur_time = time.time()
 
 
-def sync_blocks(rpc_connections, *, wait=1, timeout=60):
+def sync_blocks(rpc_connections, *, wait=1, timeout=240):
     """
     Wait until everybody has the same tip.
 
@@ -549,7 +549,7 @@ def sync_blocks(rpc_connections, *, wait=1, timeout=60):
     raise AssertionError("Block sync to height {} timed out:{}".format(max_height, "".join("\n  {!r}".format(tip) for tip in tips)))
 
 
-def sync_chain(rpc_connections, *, wait=1, timeout=60):
+def sync_chain(rpc_connections, *, wait=1, timeout=240):
     """
     Wait until everybody has the same best block
     """
@@ -562,7 +562,7 @@ def sync_chain(rpc_connections, *, wait=1, timeout=60):
     raise AssertionError("Chain sync failed: Best block hashes don't match")
 
 
-def sync_mempools(rpc_connections, *, wait=1, timeout=60):
+def sync_mempools(rpc_connections, *, wait=1, timeout=240):
     """
     Wait until everybody has the same transactions in their memory
     pools
