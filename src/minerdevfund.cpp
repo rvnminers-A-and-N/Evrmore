@@ -39,10 +39,10 @@ std::vector<CTxDestination> GetMinerDevFundWhitelist(const Consensus::Params &pa
     if (!gArgs.GetBoolArg("-enableminerdevfund", params.enableMinerDevFund)) { 
         return {};
     } else {
-		if (bNetwork.fOnTestnet || bNetwork.fOnRegtest) {
-			vMinerDevFundAddress = vTestnetDevFundAddr ;
-		} else if (bNetwork.fOnDevnet) {
+		if (GetParams().NetworkIDString() == CBaseChainParams::DEVNET) {
 			vMinerDevFundAddress = vDevnetDevFundAddr;
+		} else if (bNetwork.fOnTestnet || bNetwork.fOnRegtest) {
+			vMinerDevFundAddress = vTestnetDevFundAddr ;
 		} else {
 			vMinerDevFundAddress = vMainnetDevFundAddr;
 		}

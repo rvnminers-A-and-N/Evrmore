@@ -20,7 +20,6 @@ BlockNetwork::BlockNetwork()
 {
     fOnTestnet = false;
     fOnRegtest = false;
-    fOnDevnet = false;
 }
 
 void BlockNetwork::SetNetwork(const std::string& net)
@@ -29,8 +28,6 @@ void BlockNetwork::SetNetwork(const std::string& net)
         fOnTestnet = true;
     } else if (net == "regtest") {
         fOnRegtest = true;
-    } else if (net == "devnet") {
-        fOnDevnet = true;
     }
 }
 

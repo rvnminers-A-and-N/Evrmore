@@ -410,6 +410,7 @@ void OnRPCStopped()
 
 std::string HelpMessage(HelpMessageMode mode)
 {
+    const bool fSelectedAlgo = fEvrprogpowAsMiningAlgo; // making parameters sets it
     const auto defaultBaseParams = CreateBaseChainParams(CBaseChainParams::MAIN);
     const auto testnetBaseParams = CreateBaseChainParams(CBaseChainParams::TESTNET);
     const auto devnetBaseParams = CreateBaseChainParams(CBaseChainParams::DEVNET);
@@ -417,16 +418,8 @@ std::string HelpMessage(HelpMessageMode mode)
     const auto testnetChainParams = CreateChainParams(CBaseChainParams::TESTNET);
     const auto devnetChainParams = CreateChainParams(CBaseChainParams::DEVNET);
 
-    // We want to make sure to set the correct values after we get the help values
-    if (bNetwork.fOnRegtest) {
-        CreateChainParams(CBaseChainParams::REGTEST);
-    } else if (bNetwork.fOnTestnet) {
-        CreateChainParams(CBaseChainParams::TESTNET);
-    } else if (bNetwork.fOnDevnet) {
-        CreateChainParams(CBaseChainParams::DEVNET);
-    } else {
-        CreateChainParams(CBaseChainParams::MAIN);
-    }
+    // We want to make sure to set the correct value after we get the help values
+    fEvrprogpowAsMiningAlgo = fSelectedAlgo;
 
     const bool showDebug = gArgs.GetBoolArg("-help-debug", false);
 

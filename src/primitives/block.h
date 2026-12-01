@@ -32,7 +32,6 @@ public:
     BlockNetwork();
     bool fOnRegtest;
     bool fOnTestnet;
-    bool fOnDevnet;
     void SetNetwork(const std::string& network);
 };
 
