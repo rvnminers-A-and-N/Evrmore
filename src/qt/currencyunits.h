@@ -10,8 +10,8 @@
 #include <QString>
 #include <array>
 
-/** Currency unit definitions. Stores basic title and symbol for a evr swap asset,
- * as well as how many decimals to format the dispaly with.
+/** Currency unit definitions: the title, the currency of the price feed, how many of the
+ * unit are one of the currency, and how many decimals are shown.
 */
 struct CurrencyUnitDetails
 {
@@ -24,7 +24,7 @@ struct CurrencyUnitDetails
 class CurrencyUnits
 {
 public:
-    static std::array<CurrencyUnitDetails, 6> CurrencyOptions;
+    static std::array<CurrencyUnitDetails, 5> CurrencyOptions;
 
     static int count() {
         return CurrencyOptions.size();

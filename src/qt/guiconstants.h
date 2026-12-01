@@ -142,8 +142,7 @@ static const int MAX_URI_LENGTH = 255;
 /* Default IPFS viewer */
 #define DEFAULT_IPFS_VIEWER "https://ipfs.io/ipfs/%s"
 
-/* The web sites that the wallet itself asks, see the network options */
-#define PRICE_HOST "evrmorecoin.org"
+/* The web site that tells the newest version, see the network options. For the market price see pricefeed.h. */
 #define RELEASE_HOST "api.github.com"
 
 #endif // EVRMORE_QT_GUICONSTANTS_H
