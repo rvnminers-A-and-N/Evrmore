@@ -497,14 +497,20 @@ evrmore_tx_SOURCES += evrmore-tx-res.rc
 endif
 
 evrmore_tx_LDADD = \
-  $(LIBUNIVALUE) \
+  $(LIBEVRMORE_SERVER) \
   $(LIBEVRMORE_COMMON) \
+  $(LIBUNIVALUE) \
   $(LIBEVRMORE_UTIL) \
+  $(LIBEVRMORE_WALLET) \
+  $(LIBEVRMORE_ZMQ) \
   $(LIBEVRMORE_CONSENSUS) \
   $(LIBEVRMORE_CRYPTO) \
+  $(LIBLEVELDB) \
+  $(LIBLEVELDB_SSE42) \
+  $(LIBMEMENV) \
   $(LIBSECP256K1)
 
-evrmore_tx_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS)
+evrmore_tx_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
 #
 
 # evrmoreconsensus library #
