@@ -16,6 +16,7 @@
 #include "clientmodel.h"
 #include "guiconstants.h"
 #include "intro.h"
+#include "networkstyle.h"
 #include "paymentrequestplus.h"
 #include "guiutil.h"
 
@@ -131,6 +132,19 @@ HelpMessageDialog::HelpMessageDialog(QWidget *parent, bool about) :
         ui->helpMessage->moveCursor(QTextCursor::Start);
         ui->scrollArea->setVisible(false);
         ui->aboutLogo->setVisible(false);
+    }
+}
+
+void HelpMessageDialog::showNetwork(const NetworkStyle *networkStyle)
+{
+    if (!networkStyle)
+        return;
+    if (QLabel *strip = networkStyle->makeStrip(darkModeEnabled, this)) {
+        ui->verticalLayout->insertWidget(0, strip);
+        // the logo in the network's colours too
+        const QPixmap *logo = ui->aboutLogo->pixmap();
+        const QSize size = logo && !logo->isNull() ? logo->size() : QSize(100, 100);
+        ui->aboutLogo->setPixmap(networkStyle->getAppIcon().pixmap(size));
     }
 }
 

@@ -10,6 +10,7 @@
 #include <QDialog>
 #include <QObject>
 
+class NetworkStyle;
 class EvrmoreGUI;
 
 namespace Ui {
@@ -27,6 +28,8 @@ public:
 
     void printToConsole();
     void showOrPrint();
+    /** On every network but mainnet: its strip on top of the About box */
+    void showNetwork(const NetworkStyle *networkStyle);
 
 private:
     Ui::HelpMessageDialog *ui;
