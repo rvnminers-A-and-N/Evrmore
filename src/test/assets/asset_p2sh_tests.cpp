@@ -24,16 +24,17 @@ BOOST_FIXTURE_TEST_SUITE(asset_p2sh_tests, BasicTestingSetup)
         SelectParams(CBaseChainParams::MAIN);
 
         // Starting with mainnet addresses
-        // RRxxGQw8PWuGCDDcbF5x5euwiqn15zJUgD
-        // RQ5mGdscLeKpEbg1H4AgcW7Ke8M7R9CCP8
-        // RJmpQfoDzgMv9p8utZwE5LC2diu8Eus3QP
-        // createmultisig 2 "[\"RRxxGQw8PWuGCDDcbF5x5euwiqn15zJUgD\",\"RQ5mGdscLeKpEbg1H4AgcW7Ke8M7R9CCP8\",\"RJmpQfoDzgMv9p8utZwE5LC2diu8Eus3QP\"]"
-        // address = r9THA4gUtPzmZ9WGcRoba4pDZ2oGLFtHKn
+        // EZqfgUtMDePc7WTGvv6LzGZhjDpXwQgTLY
+        // EXxUghpqAmpA9tufcjB5X7m5eWPeBNfM1C
+        // ESeXpjkSporG57NaEEwcywqne6wf92REgJ
+        // createmultisig 2 "[\"EZqfgUtMDePc7WTGvv6LzGZhjDpXwQgTLY\",\"EXxUghpqAmpA9tufcjB5X7m5eWPeBNfM1C\",\"ESeXpjkSporG57NaEEwcywqne6wf92REgJ\"]"
+        // address = e5KBcojqaz6V29Kfsqp32Jecfu4y4nvM52
         // redeemScript = 522103ed288afb520cc40f885c8957638e13a2fd2c94ddd1f59ab7b9594de2b9dfcd9c21022d5fcf6afa30023b394526e11f4e45b43c4f36a429270170cc25d7bf12916eb32103ce679ae00fc1541cc4e6be5bd8fbe116fca24885284daacc3338fd36f87996c853ae
 
         // Create a transfer asset script to a P2SH address
         CAssetTransfer asset("P2SHTEST", 1000);
-        CScript scriptPubKey = GetScriptForDestination(DecodeDestination("r9THA4gUtPzmZ9WGcRoba4pDZ2oGLFtHKn"));
+        CScript scriptPubKey = GetScriptForDestination(DecodeDestination("e5KBcojqaz6V29Kfsqp32Jecfu4y4nvM52"));
+        BOOST_CHECK_MESSAGE(scriptPubKey.IsPayToScriptHash(), "The address is not a main net P2SH address");
         asset.ConstructTransaction(scriptPubKey);
 
         BOOST_CHECK_MESSAGE(scriptPubKey.IsP2SHAssetScript(), "IsP2SHAssetScript failed to find P2SH asset");
@@ -46,11 +47,12 @@ BOOST_FIXTURE_TEST_SUITE(asset_p2sh_tests, BasicTestingSetup)
         SelectParams(CBaseChainParams::MAIN);
 
         // Starting with mainnet addresses
-        // RRxxGQw8PWuGCDDcbF5x5euwiqn15zJUgD
+        // EZqfgUtMDePc7WTGvv6LzGZhjDpXwQgTLY
 
         // Create a transfer asset script to a non P2SH address
         CAssetTransfer asset("NOTP2SHTEST", 1000);
-        CScript scriptPubKey = GetScriptForDestination(DecodeDestination("RRxxGQw8PWuGCDDcbF5x5euwiqn15zJUgD"));
+        CScript scriptPubKey = GetScriptForDestination(DecodeDestination("EZqfgUtMDePc7WTGvv6LzGZhjDpXwQgTLY"));
+        BOOST_CHECK_MESSAGE(scriptPubKey.IsPayToPublicKeyHash(), "The address is not a main net P2PKH address");
         asset.ConstructTransaction(scriptPubKey);
 
         BOOST_CHECK_MESSAGE(!scriptPubKey.IsP2SHAssetScript(), "IsP2SHAssetScript should of failed to file a P2SH asset");

@@ -187,7 +187,8 @@ BOOST_FIXTURE_TEST_SUITE(bloom_tests, BasicTestingSetup)
         BOOST_CHECK_MESSAGE(!filter.IsRelevantAndUpdate(tx), "Simple Bloom filter matched COutPoint for an output we didn't care about");
     }
 
-    BOOST_AUTO_TEST_CASE(merkle_block_1_test)
+    // The blocks of these tests are Bitcoin blocks with 80 byte headers, which Evrmore reads on regtest
+    BOOST_FIXTURE_TEST_CASE(merkle_block_1_test, RegTestingSetup)
     {
         BOOST_TEST_MESSAGE("Running Merkle Block 1 Test");
 
@@ -230,7 +231,7 @@ BOOST_FIXTURE_TEST_SUITE(bloom_tests, BasicTestingSetup)
             BOOST_CHECK(vMatched[i] == merkleBlock.vMatchedTxn[i].second);
     }
 
-    BOOST_AUTO_TEST_CASE(merkle_block_2_test)
+    BOOST_FIXTURE_TEST_CASE(merkle_block_2_test, RegTestingSetup)
     {
         BOOST_TEST_MESSAGE("Running Merkle Block 2 Test");
 
@@ -287,7 +288,7 @@ BOOST_FIXTURE_TEST_SUITE(bloom_tests, BasicTestingSetup)
             BOOST_CHECK(vMatched[i] == merkleBlock.vMatchedTxn[i].second);
     }
 
-    BOOST_AUTO_TEST_CASE(merkle_block_2_with_update_none_test)
+    BOOST_FIXTURE_TEST_CASE(merkle_block_2_with_update_none_test, RegTestingSetup)
     {
         BOOST_TEST_MESSAGE("Running Merkle Block 2 With Update None Test");
 
@@ -341,7 +342,7 @@ BOOST_FIXTURE_TEST_SUITE(bloom_tests, BasicTestingSetup)
             BOOST_CHECK(vMatched[i] == merkleBlock.vMatchedTxn[i].second);
     }
 
-    BOOST_AUTO_TEST_CASE(merkle_block_3_and_serialize_test)
+    BOOST_FIXTURE_TEST_CASE(merkle_block_3_and_serialize_test, RegTestingSetup)
     {
         BOOST_TEST_MESSAGE("Running Merkle Block 3 And Serialize Test");
 
@@ -382,7 +383,7 @@ BOOST_FIXTURE_TEST_SUITE(bloom_tests, BasicTestingSetup)
         BOOST_CHECK_EQUAL_COLLECTIONS(expected.begin(), expected.end(), merkleStream.begin(), merkleStream.end());
     }
 
-    BOOST_AUTO_TEST_CASE(merkle_block_4_test)
+    BOOST_FIXTURE_TEST_CASE(merkle_block_4_test, RegTestingSetup)
     {
         BOOST_TEST_MESSAGE("Running Merkle Block 4 Test");
 
@@ -430,7 +431,7 @@ BOOST_FIXTURE_TEST_SUITE(bloom_tests, BasicTestingSetup)
             BOOST_CHECK(vMatched[i] == merkleBlock.vMatchedTxn[i].second);
     }
 
-    BOOST_AUTO_TEST_CASE(merkle_block_4_test_p2pubkey_only_test)
+    BOOST_FIXTURE_TEST_CASE(merkle_block_4_test_p2pubkey_only_test, RegTestingSetup)
     {
         BOOST_TEST_MESSAGE("Running Merkle Block 4 p2Pubkey Only Test");
 
@@ -455,7 +456,7 @@ BOOST_FIXTURE_TEST_SUITE(bloom_tests, BasicTestingSetup)
         BOOST_CHECK(!filter.contains(COutPoint(uint256S("0x02981fa052f0481dbc5868f4fc2166035a10f27a03cfd2de67326471df5bc041"), 0)));
     }
 
-    BOOST_AUTO_TEST_CASE(merkle_block_4_test_update_none_test)
+    BOOST_FIXTURE_TEST_CASE(merkle_block_4_test_update_none_test, RegTestingSetup)
     {
         BOOST_TEST_MESSAGE("Running Merkle Block 4 Update None Test");
 

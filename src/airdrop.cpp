@@ -21,7 +21,7 @@ std::vector<AirdropScriptItem> LoadAirdrop() {
         assert(i.hashaddr.length() == 40);
         assert(i.amount > 0);
         // encode script for P2PKH
-		newentry.script = (CScript() << OP_DUP << OP_HASH160 << ParseHex(i.hashaddr) << OP_EQUALVERIFY << OP_CHECKSIG);
+		newentry.script = (CScript() << OP_DUP << OP_HASH160 << ParseHex(std::string(i.hashaddr)) << OP_EQUALVERIFY << OP_CHECKSIG);
 		newentry.amount = i.amount;
 		vAirdrop_p2pkh.push_back(newentry);
 	}
@@ -32,7 +32,7 @@ std::vector<AirdropScriptItem> LoadAirdrop() {
         assert(i.hashaddr.length() == 40);
         assert(i.amount > 0);        
         // encode script for P2SH
-		newentry.script = (CScript() << OP_HASH160 << ParseHex(i.hashaddr) << OP_EQUAL);
+		newentry.script = (CScript() << OP_HASH160 << ParseHex(std::string(i.hashaddr)) << OP_EQUAL);
 		newentry.amount = i.amount;
 		vAirdrop_p2sh.push_back(newentry);
     }

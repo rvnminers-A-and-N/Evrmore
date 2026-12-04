@@ -595,11 +595,19 @@ BOOST_FIXTURE_TEST_SUITE(asset_tx_tests, BasicTestingSetup)
         BOOST_CHECK(!fCheck);
         BOOST_CHECK(state.GetRejectReason() == "bad-txns-coinbase-contains-asset-txes");
 
-        // Setting the coinbase check to false
-        // This check should now pass the CheckTransaction call
+        // The check is active from the genesis block on Evrmore (AreCoinbaseCheckAssetsDeployed), it can't be turned off:
+        // the CheckTransaction call should still fail
         SetEnforcedCoinbase(false);
-        fCheck = CheckTransaction(tx, state, true);
-        BOOST_CHECK(fCheck);
+        BOOST_CHECK(AreCoinbaseCheckAssetsDeployed());
+        CValidationState state2;
+        fCheck = CheckTransaction(tx, state2, true);
+        BOOST_CHECK(!fCheck);
+        BOOST_CHECK(state2.GetRejectReason() == "bad-txns-coinbase-contains-asset-txes");
+
+        // The same coinbase without the asset should pass
+        coinbaseTx.vout.resize(1);
+        CValidationState state3;
+        BOOST_CHECK(CheckTransaction(CTransaction(coinbaseTx), state3, true));
 
         // Remove wallet used for testing
         bitdb.Flush(true);
