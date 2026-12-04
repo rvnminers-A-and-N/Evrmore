@@ -25,6 +25,7 @@ namespace Ui {
 }
 
 QT_BEGIN_NAMESPACE
+class QCheckBox;
 class QModelIndex;
 QT_END_NAMESPACE
 
@@ -64,6 +65,8 @@ private:
 
     QModelIndex selectedRow();
     void copyColumnToClipboard(int column);
+    void setupPayjoinOffer();
+    QCheckBox *payjoinOffer;
 
 private Q_SLOTS:
     void on_receiveButton_clicked();

@@ -11,6 +11,8 @@
 
 #include <QStackedWidget>
 
+class QCheckBox;
+
 class WalletModel;
 class PlatformStyle;
 
@@ -66,6 +68,8 @@ private Q_SLOTS:
 private:
     SendCoinsRecipient recipient;
     Ui::SendCoinsEntry *ui;
+    QCheckBox *payjoinCheck;
+    void updatePayjoin();
     WalletModel *model;
     const PlatformStyle *platformStyle;
 
