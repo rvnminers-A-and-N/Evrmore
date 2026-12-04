@@ -4527,8 +4527,12 @@ static bool AcceptBlock(const std::shared_ptr<const CBlock>& pblock, CValidation
     if (fNewBlock) *fNewBlock = true;
 
     auto currentActiveAssetCache = GetCurrentAssetCache();
+    // The genesis block is the hard-coded one (its hash was matched in AcceptBlockHeader) and it was
+    // never mined: on a first start LoadGenesisBlock() takes it without a proof-of-work check, so a
+    // copy read back from the block files (-reindex) is taken the same way. Every other check runs.
+    const bool fCheckPOW = !(fFromLoad && block.GetHash() == chainparams.GetConsensus().hashGenesisBlock);
     // Dont force the CheckBlock asset duplciates when checking from this state
-    if (!CheckBlock(block, state, chainparams.GetConsensus(), true, true) ||
+    if (!CheckBlock(block, state, chainparams.GetConsensus(), fCheckPOW, true) ||
         !ContextualCheckBlock(block, state, chainparams.GetConsensus(), pindex->pprev, currentActiveAssetCache)) {
         if (fFromLoad && state.GetRejectReason() == "bad-txns-transfer-asset-bad-deserialize") {
             // keep going, we are only loading blocks from database
@@ -5374,8 +5378,18 @@ bool LoadGenesisBlock(const CChainParams& chainparams)
     // mapBlockIndex. Note that we can't use chainActive here, since it is
     // set based on the coins db, not the block index db, which is the only
     // thing loaded at this point.
-    if (mapBlockIndex.count(chainparams.GenesisBlock().GetHash()))
-        return true;
+    // An entry that never had block data does not count (nTx stays set when a block is pruned):
+    // -reindex leaves one behind when the copy of the genesis block in the block files could not
+    // be accepted, and nothing would ever connect then.
+    BlockMap::iterator mi = mapBlockIndex.find(chainparams.GenesisBlock().GetHash());
+    if (mi != mapBlockIndex.end()) {
+        if ((mi->second->nStatus & BLOCK_HAVE_DATA) || mi->second->nTx != 0)
+            return true;
+        if (mi->second->nStatus & BLOCK_FAILED_MASK) {
+            mi->second->nStatus &= ~BLOCK_FAILED_MASK;
+            setDirtyBlockIndex.insert(mi->second);
+        }
+    }
 
     try {
         CBlock &block = const_cast<CBlock&>(chainparams.GenesisBlock());
