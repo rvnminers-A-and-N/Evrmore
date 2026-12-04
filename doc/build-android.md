@@ -2,7 +2,7 @@ ANDROID BUILD NOTES
 ===================
 
 This builds a full node for Android: `evrmored`, `evrmore-cli` and `evrmore-tx` as Android executables, and an app that
-runs the node on a phone. It's cross-compiled on Linux with Google's NDK; tested on Ubuntu 24.04 and 26.04.
+runs the node on a phone. It's cross-compiled on Linux with Google's NDK; tested on Ubuntu 24.04 (26.04 not yet).
 
 The depends support for Android comes from Bitcoin Core (Igor Cota, Block Mechanic and Hennadii Stepanov, MIT
 license), which had it from 0.21 to 27 and removed it in 2024. The app is our own; see [Why not Qt](#why-not-qt).
@@ -171,9 +171,9 @@ On Ubuntu 24.04 (build containers), NDK r30, API level 28, 2026-12-01 to 12-04:
 |---|---|---|---|
 | depends (all packages above) | builds | builds | builds |
 | evrmored, evrmore-cli, evrmore-tx, test_evrmore | build | build | build (static) |
-| unit tests (328) | the same 34 fail as on x86_64 Linux, the rest pass (qemu-user, Android 14 bionic) | the same 34 fail as on Linux | see below |
-| regtest: mine, send, issue, transfer, encrypt, restart, stop | passes (qemu-user) | passes | see below |
-| 100 main net headers, epochs 8 to 157, full light verification | all valid, results identical on all four builds (with the x86_64 Linux one) | | |
+| unit tests (328) | the same 34 fail as on x86_64 Linux, the rest pass (qemu-user, Android 14 bionic) | the same 34 fail as on Linux | 28 of those 34 fail, then the run ends in evrprogpow_search: its 3 GB DAG can't be allocated on 32 bits (only miners use it) |
+| regtest: mine, send, issue, transfer, encrypt, restart, stop | passes (qemu-user) | passes | passes (qemu-user, static) |
+| 100 main net headers, epochs 8 to 157, full light verification | all valid; the same results from the PoW code built for arm64-v8a, armv7a and x86_64 Android and for x86_64 Linux | | |
 | app in the emulator (Android 9, software emulation) | | installs, starts the node in the foreground service, mines/sends/issues over RPC, stops it, starts it again, no process left after force-stop | |
 
 The 34 failing unit tests fail the same way in the x86_64 Linux build of the same branch: they still hold Ravencoin's values (the
