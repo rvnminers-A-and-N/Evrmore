@@ -93,6 +93,10 @@ private Q_SLOTS:
     void updateWatchOnlyLabels(bool showWatchOnly);
     void handleOutOfSyncWarningClicks();
     void assetSearchChanged();
+
+private:
+    //! Warnings of the client (alerts), shown together with the exposure warning
+    QString strClientWarnings;
 };
 
 #endif // EVRMORE_QT_OVERVIEWPAGE_H
