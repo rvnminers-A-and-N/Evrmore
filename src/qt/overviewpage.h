@@ -59,6 +59,8 @@ public Q_SLOTS:
     void assetIssueUniqueClicked(const QModelIndex &index);
     void assetReissueClicked(const QModelIndex &index);
     void outOfSyncWarningClicked();
+    //! The link in the exposure warning
+    void exposedAddressesClicked();
 
 private:
     Ui::OverviewPage *ui;
@@ -97,6 +99,9 @@ private Q_SLOTS:
 private:
     //! Warnings of the client (alerts), shown together with the exposure warning
     QString strClientWarnings;
+    //! Last exposure numbers, kept when the wallet is busy
+    CAmount nExposedAmount = 0;
+    int nExposedOutputs = 0;
 };
 
 #endif // EVRMORE_QT_OVERVIEWPAGE_H

@@ -1,5 +1,5 @@
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Raven Core developers
+// Copyright (c) 2017-2021 The Evrmore Core developers
 // Copyright (c) 2022 The Evrmore Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
@@ -355,6 +355,12 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
     // start with displaying the "out of sync" warnings
     showOutOfSyncWarning(true);
     connect(ui->labelWalletStatus, SIGNAL(clicked()), this, SLOT(handleOutOfSyncWarningClicks()));
+    ui->labelAlerts->setTextFormat(Qt::RichText);
+    ui->labelAlerts->setTextInteractionFlags(Qt::TextBrowserInteraction);
+    connect(ui->labelAlerts, &QLabel::linkActivated, this, [this](const QString& link) {
+        if (link == "quantum:exposed")
+            Q_EMIT exposedAddressesClicked();
+    });
     connect(ui->labelAssetStatus, SIGNAL(clicked()), this, SLOT(handleOutOfSyncWarningClicks()));
     connect(ui->labelTransactionsStatus, SIGNAL(clicked()), this, SLOT(handleOutOfSyncWarningClicks()));
 
@@ -672,19 +678,20 @@ void OverviewPage::updateAlerts(const QString &warnings)
     QString text = warnings;
     // Quantum readiness: coins and assets behind a public key that is already on chain
     if (walletModel && walletModel->getWallet()) {
-        CAmount nExposed = 0;
-        int nOutputs = 0;
-        {
-            CWallet* pwallet = walletModel->getWallet();
-            LOCK2(cs_main, pwallet->cs_wallet);
-            pwallet->GetExposedSummary(nExposed, nOutputs);
+        CWallet* pwallet = walletModel->getWallet();
+        // Never wait for the node on the GUI thread: keep the last numbers when it is busy
+        TRY_LOCK(cs_main, lockMain);
+        if (lockMain) {
+            TRY_LOCK(pwallet->cs_wallet, lockWallet);
+            if (lockWallet)
+                pwallet->GetExposedSummary(nExposedAmount, nExposedOutputs);
         }
-        if (nOutputs > 0) {
+        if (nExposedOutputs > 0) {
             if (!text.isEmpty())
                 text += "<br>";
-            text += tr("%n output(s), %1 in coin, sit on addresses whose public key is already on chain. Move them to new addresses "
-                       "(listexposedaddresses lists them).", "", nOutputs).arg(
-                EvrmoreUnits::formatWithUnit(walletModel->getOptionsModel()->getDisplayUnit(), nExposed));
+            text += tr("%n output(s), %1 in coin, sit on addresses whose public key is already known.", "", nExposedOutputs).arg(
+                EvrmoreUnits::formatWithUnit(walletModel->getOptionsModel()->getDisplayUnit(), nExposedAmount));
+            text += " <a href=\"quantum:exposed\">" + tr("Review them and move them to a fresh address") + "</a>";
         }
     }
     this->ui->labelAlerts->setVisible(!text.isEmpty());
