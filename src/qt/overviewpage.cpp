@@ -684,7 +684,7 @@ void OverviewPage::updateAlerts(const QString &warnings)
                 text += "<br>";
             text += tr("%n output(s), %1 in coin, sit on addresses whose public key is already on chain. Move them to new addresses "
                        "(listexposedaddresses lists them).", "", nOutputs).arg(
-                RavenUnits::formatWithUnit(walletModel->getOptionsModel()->getDisplayUnit(), nExposed));
+                EvrmoreUnits::formatWithUnit(walletModel->getOptionsModel()->getDisplayUnit(), nExposed));
         }
     }
     this->ui->labelAlerts->setVisible(!text.isEmpty());

@@ -11,7 +11,7 @@
 #include "platformstyle.h"
 #include "walletmodel.h"
 #include "optionsmodel.h"
-#include "ravenunits.h"
+#include "evrmoreunits.h"
 
 #include "base58.h"
 #include "init.h"
@@ -159,7 +159,7 @@ void SignVerifyMessageDialog::on_signMessageButton_SM_clicked()
                           "could then spend what the address holds.");
         if (nOutputs > 0)
             text += "<br><br>" + tr("This address holds %1 in %n output(s).", "", nOutputs).arg(
-                RavenUnits::formatWithUnit(model->getOptionsModel()->getDisplayUnit(), nHeld));
+                EvrmoreUnits::formatWithUnit(model->getOptionsModel()->getDisplayUnit(), nHeld));
         if (fExposed)
             text += "<br><br>" + tr("Its public key is already on chain.");
         text += "<br><br>" + tr("Prefer signing with an address that holds nothing. Sign anyway?");
