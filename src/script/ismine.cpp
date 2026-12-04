@@ -182,5 +182,16 @@ isminetype IsMine(const CKeyStore &keystore, const CScript& scriptPubKey, bool& 
         SignatureData sigs;
         return ProduceSignature(DummySignatureCreator(&keystore), scriptPubKey, sigs) ? ISMINE_WATCH_SOLVABLE : ISMINE_WATCH_UNSOLVABLE;
     }
+
+    /** RVN START */
+    // An asset at a watched address: the script that is watched is the part before the asset data
+    if (AreAssetsDeployed() && scriptPubKey.IsAssetScript()) {
+        const size_t nBase = scriptPubKey.IsP2SHAssetScript() ? 23 : 25;
+        if (keystore.HaveWatchOnly(CScript(scriptPubKey.begin(), scriptPubKey.begin() + nBase))) {
+            SignatureData sigs;
+            return ProduceSignature(DummySignatureCreator(&keystore), scriptPubKey, sigs) ? ISMINE_WATCH_SOLVABLE : ISMINE_WATCH_UNSOLVABLE;
+        }
+    }
+    /** RVN END */
     return ISMINE_NO;
 }
