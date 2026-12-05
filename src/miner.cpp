@@ -29,6 +29,8 @@
 #include "util.h"
 #include "utilmoneystr.h"
 #include "validationinterface.h"
+#include "evo/deterministicmns.h"
+#include "evo/specialtx.h"
 
 #include "wallet/wallet.h"
 //#include "wallet/rpcwallet.h"
@@ -141,6 +143,9 @@ std::unique_ptr<CBlockTemplate> BlockAssembler::CreateNewBlock(const CScript& sc
     CBlockIndex* pindexPrev = chainActive.Tip();
     assert(pindexPrev != nullptr);
     nHeight = pindexPrev->nHeight + 1;
+    mnListTemplate = CDeterministicMNList();
+    if (deterministicMNManager && deterministicMNManager->IsTip(pindexPrev->GetBlockHash()))
+        mnListTemplate = deterministicMNManager->GetListAtTip();
 
     pblock->nVersion = ComputeBlockVersion(pindexPrev, chainparams.GetConsensus());
     // -regtest only: allow overriding block.nVersion with
@@ -272,12 +277,34 @@ bool BlockAssembler::TestPackage(uint64_t packageSize, int64_t packageSigOpsCost
 //   segwit activation)
 bool BlockAssembler::TestPackageTransactions(const CTxMemPool::setEntries& package)
 {
+    bool fSpecial = false;
     for (const CTxMemPool::txiter it : package) {
         if (!IsFinalTx(it->GetTx(), nHeight, nLockTimeCutoff))
             return false;
         if (!fIncludeWitness && it->GetTx().HasWitness())
             return false;
+        fSpecial |= it->GetTx().GetSpecialType() != TRANSACTION_NORMAL;
     }
+    if (!fSpecial && mnListTemplate.mnMap.empty())
+        return true;
+    // Native masternodes: special transactions must still be valid against the list this block builds
+    CDeterministicMNList list = mnListTemplate;
+    for (const CTxMemPool::txiter it : package) {
+        for (const auto& in : it->GetTx().vin) {
+            const CDeterministicMN* mn = list.GetByCollateral(in.prevout);
+            if (mn) list.mnMap.erase(mn->proTxHash);
+        }
+    }
+    if (fSpecial) {
+        CCoinsViewMemPool viewMemPool(pcoinsTip, mempool);
+        CCoinsViewCache view(&viewMemPool);
+        for (const CTxMemPool::txiter it : package) {
+            CValidationState state;
+            if (!CheckAndApplySpecialTx(it->GetTx(), nHeight, &view, chainparams.GetConsensus(), list, state))
+                return false;
+        }
+    }
+    mnListTemplate = list;
     return true;
 }
 

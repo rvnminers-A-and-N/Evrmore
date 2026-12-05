@@ -9,6 +9,7 @@
 #define EVRMORE_MINER_H
 
 #include "primitives/block.h"
+#include "evo/deterministicmns.h"
 #include "txmempool.h"
 
 #include <stdint.h>
@@ -150,6 +151,8 @@ private:
     uint64_t nBlockSigOpsCost;
     CAmount nFees;
     CTxMemPool::setEntries inBlock;
+    // The masternode list as the block's special transactions change it
+    CDeterministicMNList mnListTemplate;
 
     // Chain context for the block
     int nHeight;

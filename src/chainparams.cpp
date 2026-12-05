@@ -223,6 +223,14 @@ public:
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nTimeout = 1783382399; // UTC: Mon July 06 2026 23:59:59
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideRuleChangeActivationThreshold = 1411; // Approx 70% of 2016
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideMinerConfirmationWindow = 2016;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].bit = 21;  // native masternodes and ChainLocks
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nStartTime = Consensus::DEPLOYMENT_START_TBD;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nTimeout = Consensus::DEPLOYMENT_START_TBD + 365 * 24 * 60 * 60;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nOverrideRuleChangeActivationThreshold = 1613; // Approx 80% of 2016
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nOverrideMinerConfirmationWindow = 2016;
+        consensus.nMasternodeCollateral = 1000 * COIN; // to be set with the projects (design 5.2)
+        consensus.fMasternodeLocalAddresses = false;
+        consensus.nChainLockMinSigners = 50;
 
         // The best chain should have at least this much work
         // consensus.nMinimumChainWork = uint256S("000000000000000000000000000000000000000000000020d4ac871fb7009b63"); // Block 1186833
@@ -392,6 +400,14 @@ public:
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nTimeout = 1783382399; // UTC: Mon July 06 2026 23:59:59
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideRuleChangeActivationThreshold = 1411; // Approx 70% of 2016
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideMinerConfirmationWindow = 2016;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].bit = 21;  // native masternodes and ChainLocks
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nStartTime = Consensus::DEPLOYMENT_START_TBD;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nTimeout = Consensus::DEPLOYMENT_START_TBD + 365 * 24 * 60 * 60;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nOverrideRuleChangeActivationThreshold = 1613; // Approx 80% of 2016
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nOverrideMinerConfirmationWindow = 2016;
+        consensus.nMasternodeCollateral = 1000 * COIN; // to be set with the projects (design 5.2)
+        consensus.fMasternodeLocalAddresses = false;
+        consensus.nChainLockMinSigners = 50;
 
         // The best chain should have at least this much work.
         //consensus.nMinimumChainWork = uint256S("0x000000000000000000000000000000000000000000000000000168050db560b4");
@@ -549,6 +565,14 @@ public:
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nTimeout = 999999999999ULL;
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideRuleChangeActivationThreshold = 400;
         consensus.vDeployments[Consensus::DEPLOYMENT_TRANSFER_OVERFLOW].nOverrideMinerConfirmationWindow = 500;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].bit = 21;  // native masternodes and ChainLocks
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nTimeout = 999999999999ULL;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nOverrideRuleChangeActivationThreshold = 108;
+        consensus.vDeployments[Consensus::DEPLOYMENT_NATIVE_MN].nOverrideMinerConfirmationWindow = 144;
+        consensus.nMasternodeCollateral = 1000 * COIN;
+        consensus.fMasternodeLocalAddresses = true;
+        consensus.nChainLockMinSigners = 1;
 
         // The best chain should have at least this much work.
         consensus.nMinimumChainWork = uint256S("0x00");

@@ -96,6 +96,9 @@ EVRMORE_CORE_H = \
   assets/rewards.h \
   base58.h \
   bls/bls.h \
+  evo/deterministicmns.h \
+  evo/providertx.h \
+  evo/specialtx.h \
   bloom.h \
   blockencodings.h \
   chain.h \
@@ -225,6 +228,9 @@ libevrmore_server_a_SOURCES = \
   net.cpp \
   net_processing.cpp \
   noui.cpp \
+  evo/deterministicmns.cpp \
+  evo/providertx.cpp \
+  evo/specialtx.cpp \
   assets/assets.cpp \
   assets/assetdb.cpp \
   assets/assettypes.cpp \
@@ -241,6 +247,7 @@ libevrmore_server_a_SOURCES = \
   rest.cpp \
   rpc/assets.cpp \
   rpc/blockchain.cpp \
+  rpc/evo.cpp \
   rpc/messages.cpp \
   rpc/mining.cpp \
   rpc/misc.cpp \
