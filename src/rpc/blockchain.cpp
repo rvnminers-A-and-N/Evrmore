@@ -15,6 +15,7 @@
 #include "coins.h"
 #include "consensus/validation.h"
 #include "validation.h"
+#include "llmq/chainlocks.h"
 #include "core_io.h"
 #include "policy/feerate.h"
 #include "policy/policy.h"
@@ -1724,6 +1725,8 @@ UniValue invalidateblock(const JSONRPCRequest& request)
             throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Block not found");
 
         CBlockIndex* pblockindex = mapBlockIndex[hash];
+        if (chainLocksHandler && chainLocksHandler->IsLockedChainBlock(pblockindex))
+            LogPrintf("invalidateblock: %s overrides the ChainLock this node holds (local only)\n", pblockindex->GetBlockHash().ToString());
         InvalidateBlock(state, GetParams(), pblockindex);
     }
 
