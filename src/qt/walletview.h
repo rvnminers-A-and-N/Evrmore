@@ -24,6 +24,7 @@ class AddressBookPage;
 class AssetsDialog;
 class CreateAssetDialog;
 class ReissueAssetDialog;
+class MasternodesPage;
 class RestrictedAssetsDialog;
 
 QT_BEGIN_NAMESPACE
@@ -82,6 +83,7 @@ private:
     CreateAssetDialog *createAssetsPage;
     ReissueAssetDialog *manageAssetsPage;
     RestrictedAssetsDialog *restrictedAssetsPage;
+    MasternodesPage *masternodesPage;
     /** RVN END */
 
 public Q_SLOTS:
@@ -138,6 +140,8 @@ public Q_SLOTS:
     void gotoCreateAssetsPage();
     void gotoManageAssetsPage();
     void gotoRestrictedAssetsPage();
+    /** Switch to the masternodes page */
+    void gotoMasternodesPage();
 
     /** RVN END */
 
