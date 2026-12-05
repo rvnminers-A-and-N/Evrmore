@@ -35,6 +35,7 @@
 #include <QFontMetrics>
 #include <QMessageBox>
 #include <QScrollBar>
+#include <QLayout>
 #include <QSettings>
 #include <QTextDocument>
 #include <QTimer>
@@ -45,6 +46,23 @@
 #if QT_VERSION < QT_VERSION_CHECK(5, 11, 0)
 #define QTversionPreFiveEleven
 #endif
+
+namespace {
+//! Takes w out of layout or one of the layouts inside it
+bool TakeFromLayout(QLayout* layout, QWidget* w)
+{
+    if (!layout) return false;
+    for (int i = 0; i < layout->count(); ++i) {
+        QLayoutItem* item = layout->itemAt(i);
+        if (item->widget() == w) {
+            delete layout->takeAt(i);
+            return true;
+        }
+        if (item->layout() && TakeFromLayout(item->layout(), w)) return true;
+    }
+    return false;
+}
+} // namespace
 
 AssetsDialog::AssetsDialog(const PlatformStyle *_platformStyle, QWidget *parent) :
         QDialog(parent),
@@ -128,6 +146,12 @@ AssetsDialog::AssetsDialog(const PlatformStyle *_platformStyle, QWidget *parent)
     setupScrollView(platformStyle);
     setupFeeControl(platformStyle);
     /** RVN END */
+
+    // "Allow fee increase" sits beside the buttons, not in the fee section: that section shows only with custom fees
+    // on (Settings > Options > Wallet), and the transfer follows the box whether the section shows or not
+    TakeFromLayout(ui->frameFee->layout(), ui->optInRBF);
+    ui->horizontalLayout->insertWidget(3, ui->optInRBF);
+    ui->optInRBF->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
 }
 
 void AssetsDialog::setClientModel(ClientModel *_clientModel)
