@@ -99,6 +99,8 @@ EVRMORE_CORE_H = \
   evo/deterministicmns.h \
   evo/providertx.h \
   evo/specialtx.h \
+  llmq/chainlocks.h \
+  masternode/activemasternode.h \
   bloom.h \
   blockencodings.h \
   chain.h \
@@ -231,6 +233,8 @@ libevrmore_server_a_SOURCES = \
   evo/deterministicmns.cpp \
   evo/providertx.cpp \
   evo/specialtx.cpp \
+  llmq/chainlocks.cpp \
+  masternode/activemasternode.cpp \
   assets/assets.cpp \
   assets/assetdb.cpp \
   assets/assettypes.cpp \
@@ -247,6 +251,7 @@ libevrmore_server_a_SOURCES = \
   rest.cpp \
   rpc/assets.cpp \
   rpc/blockchain.cpp \
+  rpc/chainlocks.cpp \
   rpc/evo.cpp \
   rpc/messages.cpp \
   rpc/mining.cpp \
