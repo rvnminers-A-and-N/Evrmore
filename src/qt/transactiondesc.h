@@ -30,6 +30,8 @@ private:
     TransactionDesc() {}
 
     static QString FormatTxStatus(const CWalletTx& wtx);
+    /** ", locked by ChainLock" when the block holding wtx is ChainLocked */
+    static QString FormatChainLock(const CWalletTx& wtx);
 };
 
 #endif // EVRMORE_QT_TRANSACTIONDESC_H
