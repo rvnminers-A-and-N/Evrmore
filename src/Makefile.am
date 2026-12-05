@@ -95,6 +95,7 @@ EVRMORE_CORE_H = \
   assets/assetsnapshotdb.h \
   assets/rewards.h \
   base58.h \
+  bls/bls.h \
   bloom.h \
   blockencodings.h \
   chain.h \
@@ -382,6 +383,7 @@ libevrmore_common_a_CPPFLAGS = $(AM_CPPFLAGS) $(EVRMORE_INCLUDES)
 libevrmore_common_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 libevrmore_common_a_SOURCES = \
   base58.cpp \
+  bls/bls.cpp \
   airdrop.cpp \
   chainparams.cpp \
   coins.cpp \
@@ -462,7 +464,7 @@ evrmored_LDADD = \
   $(LIBMEMENV) \
   $(LIBSECP256K1)
 
-evrmored_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
+evrmored_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(BLST_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
 
 # evrmore-cli binary #
 evrmore_cli_SOURCES = evrmore-cli.cpp
@@ -504,7 +506,7 @@ evrmore_tx_LDADD = \
   $(LIBEVRMORE_CRYPTO) \
   $(LIBSECP256K1)
 
-evrmore_tx_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS)
+evrmore_tx_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS) $(BLST_LIBS)
 #
 
 # evrmoreconsensus library #
